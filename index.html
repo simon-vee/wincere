@@ -124,7 +124,7 @@ footer b{color:#fff}
     <div class="day"><button id="prev" aria-label="Giorno prima">‹</button><b id="day">…</b><button id="next" aria-label="Giorno dopo">›</button></div>
   </header>
   <nav>
-    <button data-t="bol" class="on">BOLLETTA</button><button data-t="sing">SINGOLA</button><button data-t="marc">MARCATORI</button>
+    <button data-t="sing" class="on">SINGOLA</button><button data-t="bol">BOLLETTA</button><button data-t="marc">MARCATORI</button>
   </nav>
   <main id="main"><div class="none">Carico…</div></main>
   <footer>
@@ -239,7 +239,7 @@ footer b{color:#fff}
     : '<span class="crest ph' + (cls ? " " + cls : "") + '" aria-hidden="true">' + esc(plain(name).charAt(0)) + "</span>";
   const bar = (p, dark, lab) => '<div class="pb' + (dark ? " d" : "") + '"><span>' + (lab || "probabilità") + '</span><div class="bar' + (dark ? " d" : "") + '"><i style="width:' + Math.max(2, Math.min(100, p)) + '%"></i></div><span>' + String(p).replace(".", ",") + "%</span></div>";
 
-  let D = null, days = [], cur = null, tab = ({ "#singola": "sing", "#marcatori": "marc" })[location.hash] || "bol";
+  let D = null, days = [], cur = null, tab = ({ "#bolletta": "bol", "#marcatori": "marc" })[location.hash] || "sing";   // la home è la singola (16/12/2026)
   const LIVE = {}, FLASH = {};
   const flash = (l) => (FLASH[l.gid] && FLASH[l.gid] > Date.now() ? " flash" : "");
 
@@ -411,7 +411,7 @@ footer b{color:#fff}
     if (need.length) render();
   }
 
-  document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => { tab = b.dataset.t; history.replaceState(null, "", tab === "bol" ? location.pathname : (tab === "sing" ? "#singola" : "#marcatori")); render(); }; });
+  document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => { tab = b.dataset.t; history.replaceState(null, "", tab === "sing" ? location.pathname + location.search : (tab === "bol" ? "#bolletta" : "#marcatori")); render(); }; });
   $("#prev").onclick = () => { const i = days.indexOf(cur); if (i > 0) { cur = days[i - 1]; render(); poll(); } };
   $("#next").onclick = () => { const i = days.indexOf(cur); if (i < days.length - 1) { cur = days[i + 1]; render(); poll(); } };
 
