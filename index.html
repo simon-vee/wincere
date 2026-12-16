@@ -162,7 +162,7 @@ footer b{color:#fff}
   }
   function countdown(l) {
     const ms = kickoff(l) - Date.now();
-    if (ms <= 0) return "sta per iniziare";
+    if (ms <= 0) return -ms < 10 * 60e3 ? "sta per iniziare" : -ms < 150 * 60e3 ? "in corso" : "risultato in arrivo";
     const min = Math.ceil(ms / 60e3);
     if (min < 60) return "inizia tra " + min + "'";
     if (min < 24 * 60) return "inizia tra " + Math.floor(min / 60) + " h " + String(min % 60).padStart(2, "0") + "'";
@@ -242,7 +242,8 @@ footer b{color:#fff}
   // stemma della squadra (ESPN); senza stemma un cerchio con l'iniziale
   const crest = (url, name, cls) => url
     ? '<img class="crest' + (cls ? " " + cls : "") + '" src="' + esc(url) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
-    : '<span class="crest ph' + (cls ? " " + cls : "") + '" aria-hidden="true">' + esc(plain(name).charAt(0)) + "</span>";
+    : '<svg class="crest sh' + (cls ? " " + cls : "") + '" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1.5 22 5v8.2c0 6.3-4.3 10.6-10 13.3C6.3 23.8 2 19.5 2 13.2V5z" fill="#0e3a28" stroke="#d9f45a" stroke-width="1.4"/>' +
+      '<text x="12" y="15.4" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="13" fill="#d9f45a">' + esc(plain(name).charAt(0)) + "</text></svg>";   // scudetto quando ESPN non ha lo stemma
   const bar = (p, dark, lab) => '<div class="pb' + (dark ? " d" : "") + '"><span>' + (lab || "probabilità") + '</span><div class="bar' + (dark ? " d" : "") + '"><i style="width:' + Math.max(2, Math.min(100, p)) + '%"></i></div><span>' + String(p).replace(".", ",") + "%</span></div>";
 
   let D = null, days = [], cur = null, tab = ({ "#bolletta": "bol", "#marcatori": "marc" })[location.hash] || "sing";   // la home è la singola (16/12/2026)
