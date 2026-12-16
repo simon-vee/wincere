@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wincere Oggi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--acc:#2563eb;--acc2:#eff4ff;--ok:#15803d;--okb:#e8f7ee;--no:#b91c1c;--nob:#fdecec;--wait:#92400e;--waitb:#fff4e0;--gold:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.brand{font-weight:800;font-size:22px;letter-spacing:.02em}
+.brand span{color:var(--gold)}
+.sub{color:var(--mut);font-size:12px}
+.nav{display:flex;align-items:center;gap:6px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;color:var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.day{font-weight:700;font-size:13px;text-align:center;min-width:150px}
+.ex{background:var(--waitb);color:var(--wait);border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ct{font-weight:800;font-size:13px;letter-spacing:.04em}
+.ct small{display:block;font-weight:500;color:var(--mut);letter-spacing:0;font-size:11px;margin-top:1px}
+.tot{text-align:right}
+.tot b{font-size:20px;color:var(--acc)}
+.tot div{font-size:11px;color:var(--mut)}
+.leg{display:grid;grid-template-columns:52px 1fr auto;gap:4px 10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.leg:last-child{border-bottom:0}
+.tm{font-weight:700;font-size:13px}
+.tm small{display:block;font-weight:500;color:var(--mut);font-size:10px}
+.mt{font-weight:600}
+.cp{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+.pk{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;border-radius:6px;padding:1px 7px;font-size:12px;margin-right:6px}
+.rt{text-align:right;white-space:nowrap}
+.q{font-weight:800;font-size:15px}
+.pr{color:var(--mut);font-size:11px}
+.st{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px}
+.st.ok{background:var(--okb);color:var(--ok)} .st.no{background:var(--nob);color:var(--no)}
+.st.wt{background:var(--waitb);color:var(--wait)} .st.gr{background:#f0f1f4;color:var(--mut)}
+.st.lok{background:transparent;color:var(--ok);border:1px solid var(--ok)} .st.lno{background:transparent;color:var(--no);border:1px solid var(--no)}
+.top{display:inline-block;background:#fff7e6;color:var(--gold);font-weight:800;font-size:10px;border-radius:5px;padding:0 5px;margin-left:5px;vertical-align:1px}
+.res{font-weight:800}
+.none{padding:16px 14px;color:var(--mut)}
+.note{padding:9px 14px;font-size:11px;color:var(--mut);background:#fafbfc;border-top:1px solid var(--line)}
+.out{padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+.out.ok{background:var(--okb);color:var(--ok)} .out.no{background:var(--nob);color:var(--no)}
+.x3{background:#fafbfc}
+.x3 .tm{color:var(--mut)}
+.lab3{padding:7px 14px 0;font-size:11px;font-weight:700;color:var(--mut);background:#fafbfc;border-top:1px dashed var(--line)}
+table.h{width:100%;border-collapse:collapse;font-size:13px}
+table.h th{font-size:11px;color:var(--mut);font-weight:600;text-align:right;padding:8px 14px;border-bottom:1px solid var(--line)}
+table.h th:first-child,table.h td:first-child{text-align:left}
+table.h td{padding:9px 14px;text-align:right;border-bottom:1px solid var(--line)}
+table.h tr:last-child td{border-bottom:0}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--no);font-weight:700}
+.dots{display:flex;gap:4px;flex-wrap:wrap;padding:10px 14px}
+.dot{width:22px;height:22px;border-radius:6px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff}
+footer{color:var(--mut);font-size:11px;text-align:center;line-height:1.6;margin-top:18px}
+footer b{color:var(--ink)}
+.err{padding:30px;text-align:center;color:var(--mut)}
+.brand{white-space:nowrap}
+@media (max-width:480px){header{flex-direction:column;align-items:stretch}.nav{justify-content:space-between}.day{flex:1}.leg{grid-template-columns:44px 1fr auto;padding:10px 12px}.ch{padding:11px 12px}.brand{font-size:20px}.tot b{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="brand">WINCERE <span>OGGI</span></div><div class="sub" id="upd"></div></div>
+    <div class="nav"><button id="prev" aria-label="Giorno prima">‹</button><div class="day" id="day"></div><button id="next" aria-label="Giorno dopo">›</button></div>
+  </header>
+  <div id="main"><div class="err">Carico…</div></div>
+  <footer>
+    <b>Gioco vietato ai minori di 18 anni.</b> Sono consigli basati su statistiche e quote, non vincite sicure: anche le giocate più probabili a volte si perdono.<br>
+    Gioca solo soldi che puoi permetterti di perdere e non inseguire mai le perdite.<br>
+    Se il gioco ti crea problemi: Telefono Verde nazionale 800 558822 (gratuito e anonimo).
+  </footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tc = (s) => String(s || "").toLowerCase().replace(/(^|[\s\-'./(])([a-zà-ÿ])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Fc|Ac|Ss|Sc|Cf|Ud|Psv|Az|Aek|Paok|Psg|Hsv|Gvvv|Cp|Rb|Afc|Ofi|Agf|Ii)\b/g, (m) => m.toUpperCase());
+  const n2 = (x) => Number(x).toFixed(2).replace(".", ",");
+  const plain = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  const GG = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+  const longDay = (d) => { const x = new Date(d + "T12:00:00"); return GG[x.getDay()] + " " + x.getDate() + " " + MESI[x.getMonth()]; };
+  const todayIso = () => { const x = new Date(Date.now() - 6 * 3600e3); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+  const MK = { "1X": "1X", "X2": "X2", "1": "1", "2": "2", "Over 1,5": "Over 1,5", "Over 2,5": "Over 2,5", "Under 2,5": "Under 2,5", "Under 3,5": "Under 3,5", "Goal": "Goal" };
+  const WHAT = { "1X": "vince o pareggia la squadra di casa", "X2": "vince o pareggia la squadra ospite", "1": "vince la squadra di casa", "2": "vince la squadra ospite",
+    "Over 1,5": "almeno 2 gol nella partita", "Over 2,5": "almeno 3 gol nella partita", "Under 2,5": "al massimo 2 gol", "Under 3,5": "al massimo 3 gol", "Goal": "segnano tutte e due",
+    "Over 0,5 PT": "almeno un gol nel 1° tempo", "Over 0,5 2T": "almeno un gol nel 2° tempo", "Multigol 1-3 PT": "da 1 a 3 gol nel 1° tempo", "1 PT o Over 1,5 PT": "casa avanti al 1° tempo o almeno 2 gol nel 1° tempo" };
+
+  let D = null, days = [], cur = null;
+  const LIVE = {};   // gid -> {st, clock, h, a, hh, ha, goals:[{aid, name, min}]}
+
+  function judge(m, h, a, hh, ha, fin, ht) {
+    // ritorna {v: true/false/null, sure: bool}
+    const res = (v, sure) => ({ v, sure });
+    if (m === "1X") return res(h >= a, fin); if (m === "X2") return res(a >= h, fin);
+    if (m === "1") return res(h > a, fin); if (m === "2") return res(a > h, fin);
+    const t = h + a;
+    if (m === "Over 1,5") return t >= 2 ? res(true, true) : res(false, fin);
+    if (m === "Over 2,5") return t >= 3 ? res(true, true) : res(false, fin);
+    if (m === "Under 2,5") return t > 2 ? res(false, true) : res(true, fin);
+    if (m === "Under 3,5") return t > 3 ? res(false, true) : res(true, fin);
+    if (m === "Goal") return h > 0 && a > 0 ? res(true, true) : res(false, fin);
+    if (hh == null) return res(null, false);
+    const p = hh + ha;
+    if (m === "Over 0,5 PT") return p > 0 ? res(true, true) : res(false, ht);
+    if (m === "Multigol 1-3 PT") return p > 3 ? res(false, true) : res(p >= 1, ht);
+    if (m === "1 PT o Over 1,5 PT") return res(hh > ha || p >= 2, ht);
+    if (m === "Over 0,5 2T") return t - p > 0 ? res(true, true) : (ht ? res(false, fin) : res(null, false));
+    return res(null, false);
+  }
+
+  function legState(l) {
+    if (l.rinv) return '<span class="st gr">RINVIATA</span>';
+    if (l.hit === true) return '<span class="st ok">✓ PRESA</span>';
+    if (l.hit === false) return '<span class="st no">✗ PERSA</span>';
+    const L = LIVE[l.gid];
+    if (!L || L.pre) return "";
+    const j = judge(l.m, L.h, L.a, L.hh, L.ha, L.fin, L.ht);
+    if (j.v == null) return '<span class="st wt">IN CORSO</span>';
+    if (j.sure) return j.v ? '<span class="st ok">✓ PRESA</span>' : '<span class="st no">✗ PERSA</span>';
+    return j.v ? '<span class="st lok">PER ORA ✓</span>' : '<span class="st lno">PER ORA ✗</span>';
+  }
+  function legRes(l) {
+    if (l.res) return '<span class="res">' + esc(l.res) + "</span>" + (l.ht ? ' <span class="pr">(1°T ' + esc(l.ht) + ")</span>" : "");
+    const L = LIVE[l.gid];
+    if (!L || L.pre) return "";
+    return '<span class="res">' + L.h + "-" + L.a + "</span> <span class=\"pr\">" + esc(L.fin ? "finale" : L.clock) + "</span>";
+  }
+  function legHit(l) {
+    if (l.rinv) return null;
+    if (l.hit != null) return l.hit;
+    const L = LIVE[l.gid];
+    if (!L || L.pre) return undefined;
+    const j = judge(l.m, L.h, L.a, L.hh, L.ha, L.fin, L.ht);
+    return j.sure ? j.v : undefined;
+  }
+
+  function scorer(l) {
+    if (l.out === "nc") return { cls: "gr", t: "NON CONVOCATO · non conta" };
+    if (l.out) return { cls: "gr", t: "NON ENTRATO · non conta" };
+    if (l.rinv) return { cls: "gr", t: "RINVIATA" };
+    if (l.hit === true) return { cls: "ok", t: "✓ HA SEGNATO" };
+    if (l.hit === false) return { cls: "no", t: "✗ NON HA SEGNATO" };
+    const L = LIVE[l.gid];
+    if (!L || L.pre) return null;
+    const me = plain(l.player);
+    const g = L.goals.find((x) => (l.aid && String(x.aid) === String(l.aid)) || (me && plain(x.name) === me));
+    if (g) return { cls: "ok", t: "✓ HA SEGNATO " + g.min };
+    return L.fin ? { cls: "no", t: "✗ NON HA SEGNATO" } : { cls: "wt", t: "NON ANCORA" };
+  }
+  const scHit = (l) => { const s = scorer(l); if (!s) return undefined; return s.cls === "ok" ? true : s.cls === "no" ? false : s.cls === "gr" ? null : undefined; };
+
+  function legRow(l, extra) {
+    return '<div class="leg' + (extra ? " x3" : "") + '"><div class="tm">' + esc(l.time) + "<small>" + (l.time < "06:00" ? "notte" : "") + "</small></div>" +
+      '<div><div class="cp">' + esc(l.comp) + '</div><div class="mt">' + esc(tc(l.home)) + " - " + esc(tc(l.away)) + "</div>" +
+      '<div><span class="pk">' + esc(l.m) + '</span><span class="pr">' + esc(WHAT[l.m] || "") + "</span></div></div>" +
+      '<div class="rt"><div class="q">' + n2(l.q) + '</div><div class="pr">' + legRes(l) + "</div>" + legState(l) + "</div></div>";
+  }
+
+  function slipOutcome(s) {
+    const live = s.legs.filter((l) => !l.rinv);
+    const hs = live.map(legHit);
+    if (hs.some((h) => h === false)) return false;
+    if (live.length && hs.every((h) => h === true)) return true;
+    return null;
+  }
+
+  function cardSlip(title, sub, s, single) {
+    let h = '<div class="card"><div class="ch"><div class="ct">' + title + "<small>" + sub + "</small></div>";
+    if (!s || s.none) return h + "</div><div class=\"none\">" + esc(s ? s.none : "Non ancora pronta: arriva in mattinata.") + "</div></div>";
+    h += '<div class="tot"><b>' + n2(s.qt) + "</b><div>" + (single ? "quota" : "quota totale") + " · probabilità " + s.p + "%</div></div></div>";
+    h += s.legs.map((l) => legRow(l)).join("");
+    const o = slipOutcome(s);
+    if (o === true) h += '<div class="out ok"><span>✓ ' + (single ? "SINGOLA VINTA" : "BOLLETTA VINTA") + "</span><span>10 € → " + n2(10 * (s.qv || s.qt)) + " €</span></div>";
+    else if (o === false) h += '<div class="out no"><span>✗ ' + (single ? "SINGOLA PERSA" : "BOLLETTA PERSA") + "</span><span></span></div>";
+    h += '<div class="note">Quota del bookmaker vista al momento della scelta: la tua può essere un po\' diversa.' + (single ? "" : " Partita rinviata = non conta, la bolletta si decide con le altre.") + "</div>";
+    return h + "</div>";
+  }
+
+  function scRow(l, extra) {
+    const s = scorer(l);
+    return '<div class="leg' + (extra ? " x3" : "") + '"><div class="tm">' + esc(l.time) + "<small>" + (l.time < "06:00" ? "notte" : "") + "</small></div>" +
+      '<div><div class="cp">' + esc(l.comp) + '</div><div class="mt">' + esc(tc(l.player)) + (l.top ? '<span class="top">TOP</span>' : "") + "</div>" +
+      '<div class="pr">' + esc(tc(l.home)) + " - " + esc(tc(l.away)) + (l.off === "titolare" ? " · titolare" : "") + "</div></div>" +
+      '<div class="rt"><div class="q">' + l.est + '%</div><div class="pr">' + legRes(l) + "</div>" + (s ? '<span class="st ' + s.cls + '">' + s.t + "</span>" : "") + "</div></div>";
+  }
+
+  function cardMarc(m) {
+    let h = '<div class="card"><div class="ch"><div class="ct">⚽ LA BOLLETTA MARCATORI<small>i marcatori più probabili di oggi · segna in qualsiasi momento</small></div>';
+    if (!m || m.none) return h + "</div><div class=\"none\">" + esc(m ? m.none : "Non ancora pronta: arriva in mattinata.") + "</div></div>";
+    h += '<div class="tot"><b>' + String(m.p).replace(".", ",") + "%</b><div>probabilità con " + m.legs.length + "</div></div></div>";
+    h += m.legs.map((l) => scRow(l)).join("");
+    if (m.extra) h += '<div class="lab3">+ IL TERZO, per la versione da 3 (probabilità ' + String(m.p3).replace(".", ",") + "%)</div>" + scRow(m.extra, true);
+    const hs = (L) => { const live = L.filter((l) => !l.out && !l.rinv).map(scHit); return live.some((x) => x === false) ? false : live.length && live.every((x) => x === true) ? true : null; };
+    const o2 = hs(m.legs), o3 = m.extra ? hs(m.legs.concat([m.extra])) : null;
+    if (o2 === true) h += '<div class="out ok"><span>✓ BOLLETTA DA ' + m.legs.length + " VINTA</span><span>" + (m.extra ? (o3 === true ? "anche da 3 ✓" : o3 === false ? "da 3 persa" : "") : "") + "</span></div>";
+    else if (o2 === false) h += '<div class="out no"><span>✗ BOLLETTA MARCATORI PERSA</span><span></span></div>';
+    h += '<div class="note">La percentuale è la nostra stima che il giocatore segni. Le quote dei marcatori cambiano molto da un sito all\'altro: guardale sul tuo. Giocatore non convocato o mai entrato = di solito la giocata viene annullata.' + (m.lock ? "" : " Si aggiorna con le formazioni ufficiali, circa un'ora prima della partita.") + "</div>";
+    return h + "</div>";
+  }
+
+  function history() {
+    const done = days.filter((d) => !D.days[d].esempio);
+    if (!done.length) return "";
+    const row = (lab, key) => {
+      let g = 0, w = 0, u = 0, nq = 0;
+      for (const d of done) {
+        const s = D.days[d][key]; if (!s || !s.legs) continue;
+        const o = key === "marc" ? null : s.hit; if (o == null) continue;
+        g++; if (o) w++; u += o ? (s.qv || s.qt) - 1 : -1; nq++;
+      }
+      return "<tr><td>" + lab + "</td><td>" + g + "</td><td>" + w + "</td><td>" + (g ? Math.round(100 * w / g) + "%" : "-") + '</td><td class="' + (u >= 0 ? "pos" : "neg") + '">' + (g ? (u >= 0 ? "+" : "") + n2(u) + " €" : "-") + "</td></tr>";
+    };
+    let mg = 0, mw = 0;
+    for (const d of done) { const m = D.days[d].marc; if (m && m.legs && m.hit != null) { mg++; if (m.hit) mw++; } }
+    return '<div class="card"><div class="ch"><div class="ct">COME STA ANDANDO<small>giorni già finiti · utile con 1 € su ognuna, alla quota scritta qui</small></div></div>' +
+      '<table class="h"><tr><th>Giocata</th><th>Giocate</th><th>Vinte</th><th>%</th><th>Utile</th></tr>' + row("Bolletta consigliata", "bol") + row("Singola del giorno", "sing") +
+      "<tr><td>Bolletta marcatori</td><td>" + mg + "</td><td>" + mw + "</td><td>" + (mg ? Math.round(100 * mw / mg) + "%" : "-") + "</td><td>-</td></tr></table></div>";
+  }
+
+  function render() {
+    if (!D) return;
+    const d = D.days[cur] || {};
+    $("#day").textContent = cur === todayIso() ? "Oggi · " + longDay(cur) : longDay(cur);
+    const i = days.indexOf(cur);
+    $("#prev").disabled = i <= 0; $("#next").disabled = i < 0 || i >= days.length - 1;
+    let h = d.esempio ? '<div class="ex">Giorno di esempio: le scelte sono state fatte dopo l\'inizio delle partite, per far vedere com\'è la pagina. Non conta nei risultati.</div>' : "";
+    h += cardSlip("LA BOLLETTA CONSIGLIATA", "2 o 3 partite · quota totale circa 2,00", d.bol);
+    h += cardMarc(d.marc);
+    h += cardSlip("LA SINGOLA DEL GIORNO", "una partita · quota 1,30 o più", d.sing, true);
+    h += history();
+    $("#main").innerHTML = h;
+  }
+
+  async function poll() {
+    if (!D || !D.days[cur]) return;
+    const d = D.days[cur];
+    const legs = [].concat((d.bol && d.bol.legs) || [], (d.sing && d.sing.legs) || [], (d.marc && d.marc.legs) || [], d.marc && d.marc.extra ? [d.marc.extra] : []);
+    const need = [...new Set(legs.filter((l) => l.gid && l.hit == null && !l.rinv && !l.out && Date.now() >= new Date(l.date + "T" + l.time + ":00").getTime() - 10 * 60e3).map((l) => l.gid))];
+    for (const g of need) {
+      if (LIVE[g] && LIVE[g].fin) continue;
+      try {
+        const r = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=" + g);
+        if (!r.ok) continue;
+        const j = await r.json();
+        const c = j.header.competitions[0], st = c.status.type;
+        const sc = {}; c.competitors.forEach((x) => { sc[x.homeAway] = x; });
+        const ls = (x) => (x.linescores && x.linescores[0] ? parseInt(x.linescores[0].displayValue ?? x.linescores[0].value, 10) : null);
+        const goals = (j.keyEvents || []).filter((k) => k.scoringPlay && !/own/i.test((k.type && (k.type.type || k.type.text)) || "") && !/own goal/i.test(k.text || ""))
+          .map((k) => { const a = (k.participants && k.participants[0] && k.participants[0].athlete) || {}; return { aid: a.id, name: a.displayName, min: (k.clock && k.clock.displayValue) || "" }; });
+        const per = c.status.period || 0;
+        LIVE[g] = { pre: st.state === "pre", fin: st.completed === true || st.state === "post", ht: per >= 2 || st.name === "STATUS_HALFTIME" || st.state === "post",
+          clock: st.name === "STATUS_HALFTIME" ? "intervallo" : (c.status.displayClock || st.shortDetail || ""), h: parseInt(sc.home.score || 0, 10), a: parseInt(sc.away.score || 0, 10),
+          hh: per >= 2 || st.state === "post" ? ls(sc.home) : (per === 1 ? parseInt(sc.home.score || 0, 10) : null), ha: per >= 2 || st.state === "post" ? ls(sc.away) : (per === 1 ? parseInt(sc.away.score || 0, 10) : null), goals };
+        if (/POSTPONED|CANCELED|ABANDONED|SUSPENDED/.test(st.name)) LIVE[g] = { pre: true };
+      } catch (e) { /* riprova al prossimo giro */ }
+    }
+    if (need.length) render();
+  }
+
+  $("#prev").onclick = () => { const i = days.indexOf(cur); if (i > 0) { cur = days[i - 1]; render(); poll(); } };
+  $("#next").onclick = () => { const i = days.indexOf(cur); if (i < days.length - 1) { cur = days[i + 1]; render(); poll(); } };
+
+  fetch("data.json?v=" + Date.now()).then((r) => r.json()).then((j) => {
+    D = j; days = Object.keys(D.days).sort();
+    const t = todayIso();
+    cur = days.includes(t) ? t : (days.filter((d) => d <= t).pop() || days[days.length - 1]);
+    $("#upd").textContent = "aggiornata il " + (D.upd || "");
+    render(); poll(); setInterval(poll, 60e3);
+  }).catch(() => { $("#main").innerHTML = '<div class="err">Dati non raggiungibili: riprova tra poco.</div>'; });
+})();
+</script>
+</body>
+</html>
