@@ -2,25 +2,42 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0e3a28">
 <title>Wincere</title>
+<meta name="description" content="Bolletta, singola e marcatori del giorno.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WINCERE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WINCERE">
+<meta property="og:title" content="WINCERE · i consigli del giorno">
+<meta property="og:description" content="Bolletta, singola e marcatori del giorno, con i risultati in diretta.">
+<meta property="og:url" content="https://simon-vee.github.io/wincere/">
+<meta property="og:image" content="https://simon-vee.github.io/wincere/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0e3a28;--g2:#0a2c1e;--line:#1c5039;--lime:#d9f45a;--mut:#9fbcad;--mut2:#b5cdbf;--ink:#0b2017;--ink2:#4b6157;--ok:#17663a;--okb:#e3f6e9;--no:#b42318;--nob:#fdecea;--live:#b0430c}
+:root{--g:#0e3a28;--g2:#0a2c1e;--line:#1c5039;--lime:#d9f45a;--mut:#9fbcad;--mut2:#b5cdbf;--ink:#0b2017;--ink2:#4b6157;--ok:#17663a;--okb:#e3f6e9;--no:#b42318;--nob:#fdecea;--live:#b0430c;--red:#e5484d}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--g);color:#fff;font:15px/1.4 Barlow,system-ui,sans-serif}
-.cd{font-family:"Barlow Condensed",sans-serif}
-.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .pitch1{position:absolute;left:50%;top:150px;width:300px;height:300px;margin-left:-150px;border:2px solid var(--line);border-radius:50%;pointer-events:none}
 .pitch2{position:absolute;left:0;right:0;top:300px;border-top:2px solid var(--line);pointer-events:none}
 header{position:relative;padding:22px 20px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 h1{margin:0;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:36px;line-height:1;letter-spacing:.02em}
 h1 span{color:var(--lime)}
 .day{display:flex;align-items:center;gap:2px;background:var(--g2);border-radius:10px;padding:2px}
-.day button{width:36px;height:40px;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;border-radius:8px}
+.day button{width:40px;height:44px;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;border-radius:8px}
 .day button:disabled{opacity:.3;cursor:default}
 .day b{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;min-width:74px;text-align:center;letter-spacing:.03em}
 nav{position:relative;display:flex;gap:4px;padding:0 20px}
@@ -28,28 +45,44 @@ nav button{flex:1;min-height:50px;border:0;background:transparent;border-bottom:
 nav button.on{color:#fff;border-bottom-color:var(--lime)}
 main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:column;gap:12px}
 .ex{background:#fff4dc;color:#7a4a00;border-radius:12px;padding:9px 12px;font-size:13px}
-.sum{background:var(--g2);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sum{background:var(--g2);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.sum .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .sum .t{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;color:var(--lime);letter-spacing:.06em}
 .sum .s{font-size:13px;color:var(--mut2);margin-top:2px}
 .board{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:50px;line-height:1;background:#000;color:var(--lime);border-radius:10px;padding:4px 12px;letter-spacing:.04em}
-.card{background:#fff;color:var(--ink);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:7px}
-.row1{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink2);font-weight:600}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.row1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink2);font-weight:600}
 .big{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;line-height:1.05}
+.mt{display:flex;align-items:center;gap:10px}
+.teams{display:flex;flex-direction:column;gap:5px}
+.teams .big{font-size:23px}
 .row3{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pk{background:var(--g);color:var(--lime);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:16px;border-radius:6px;padding:1px 9px;margin-right:8px;white-space:nowrap}
 .what{font-size:13px}
 .q{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px}
 .st{font-weight:700;white-space:nowrap}
-.st.ok{color:var(--ok)}.st.no{color:var(--no)}.st.lv{color:var(--live)}.st.gr{color:var(--ink2)}
-.res{font-size:13px;font-weight:700}
+.st.ok{color:var(--ok)}.st.no{color:var(--no)}.st.lv{color:var(--live)}.st.gr{color:var(--ink2)}.st.cd{color:var(--g)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:1px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.2}}
+.flash{animation:flash .9s ease 3}
+@keyframes flash{50%{box-shadow:0 0 0 4px var(--lime),0 0 24px rgba(217,244,90,.6)}}
+.crest{width:24px;height:24px;object-fit:contain;flex:none}
+.crest.ph{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#e5ece8;color:var(--ink2);font-size:12px;font-weight:800}
+.crest.lg{width:44px;height:44px;font-size:18px}
+.crest.sm{width:18px;height:18px;font-size:10px;vertical-align:-4px}
+.pb{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink2);font-weight:600}
+.bar{flex:1;height:7px;border-radius:4px;background:#e5ece8;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--g)}
+.bar.d{background:var(--line)}.bar.d i{background:var(--lime)}
+.pb.d{color:var(--mut2)}
 .out{border-radius:14px;padding:12px 16px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:19px;letter-spacing:.03em;display:flex;justify-content:space-between}
 .out.ok{background:var(--okb);color:var(--ok)}.out.no{background:var(--nob);color:var(--no)}
 .sing{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden}
 .sing .hd{background:var(--lime);padding:12px 18px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px;letter-spacing:.05em;display:flex;justify-content:space-between}
 .sing .bd{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.vs{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;line-height:1}
-.vs span:first-child,.vs span:last-child{flex:1}
-.vs span:last-child{text-align:right}
+.vs{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;line-height:1.05}
+.vs .tm{flex:1;display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
+.vs .tm.r{align-items:flex-end;text-align:right}
 .sc{font-size:36px;background:var(--ink);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap}
 .sep{border-top:2px solid #e5ece8;padding-top:12px}
 .pl{display:flex;align-items:center;gap:14px}
@@ -62,16 +95,22 @@ main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:
 .hd2 .s b{color:#fff}
 .note{font-size:12px;color:var(--mut2);line-height:1.5;padding:0 2px}
 .none{background:var(--g2);border-radius:16px;padding:22px 18px;color:var(--mut2);text-align:center}
-.rec{background:var(--g2);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin-top:6px}
-.rec div{font-size:11px;color:var(--mut);letter-spacing:.06em;font-weight:600}
-.rec b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;color:#fff;letter-spacing:0}
-.rec b.pos{color:var(--lime)}.rec b.neg{color:#ffb4a8}
+.rec{background:var(--g2);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.nums div{font-size:11px;color:var(--mut);letter-spacing:.06em;font-weight:600}
+.nums b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;color:#fff;letter-spacing:0}
+.nums b.pos{color:var(--lime)}.nums b.neg{color:#ffb4a8}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots span{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:"Barlow Condensed",sans-serif}
+.dots .w{background:var(--lime);color:var(--ink)}.dots .l{background:var(--red);color:#fff}.dots .n{background:var(--line);color:var(--mut2)}
+.dl{font-size:11px;color:var(--mut);text-align:center;letter-spacing:.04em}
 .rech{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;color:var(--mut);letter-spacing:.08em;margin-top:10px}
 .fl{display:inline-block;width:19px;height:13px;border-radius:2px;overflow:hidden;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
 .fl svg,.fl img{display:block;width:100%;height:100%;object-fit:cover}
 .fl+.fl{margin-left:-2px}
 footer{position:relative;padding:14px 20px 22px;font-size:12px;color:var(--mut);text-align:center;line-height:1.6}
 footer b{color:#fff}
+@media (prefers-reduced-motion:reduce){.dot,.flash{animation:none}}
 </style>
 </head>
 <body>
@@ -103,6 +142,23 @@ footer b{color:#fff}
   const GG = ["DOM", "LUN", "MAR", "MER", "GIO", "VEN", "SAB"];
   const shortDay = (d) => { const x = new Date(d + "T12:00:00"); return GG[x.getDay()] + " " + d.slice(8, 10) + "/" + d.slice(5, 7); };
   const todayIso = () => { const x = new Date(Date.now() - 6 * 3600e3); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+  // orario italiano della partita → istante vero (vale anche per chi apre la pagina da un altro fuso)
+  const ROME = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  function kickoff(l) {
+    const [y, m, d] = l.date.split("-").map(Number), [hh, mm] = l.time.split(":").map(Number);
+    const guess = Date.UTC(y, m - 1, d, hh, mm);
+    const p = {}; ROME.formatToParts(new Date(guess)).forEach((x) => { p[x.type] = x.value; });
+    const asRome = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute);
+    return guess - (asRome - guess);
+  }
+  function countdown(l) {
+    const ms = kickoff(l) - Date.now();
+    if (ms <= 0) return "sta per iniziare";
+    const min = Math.ceil(ms / 60e3);
+    if (min < 60) return "inizia tra " + min + "'";
+    if (min < 24 * 60) return "inizia tra " + Math.floor(min / 60) + " h " + String(min % 60).padStart(2, "0") + "'";
+    return "inizia " + shortDay(l.date).toLowerCase() + " alle " + l.time;
+  }
   const stars = [[2.1, 1], [2.02, 1.3], [1.8, 1.52], [1.5, 1.6], [1.2, 1.52], [0.98, 1.3], [0.9, 1], [0.98, 0.7], [1.2, 0.48], [1.5, 0.4], [1.8, 0.48], [2.02, 0.7]];
   const SVG = {
     it: '<rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/>',
@@ -174,9 +230,15 @@ footer b{color:#fff}
     "Over 1,5": () => "almeno 2 gol", "Over 2,5": () => "almeno 3 gol", "Under 2,5": () => "al massimo 2 gol", "Under 3,5": () => "al massimo 3 gol", "Goal": () => "segnano tutte e due",
     "Over 0,5 PT": () => "almeno un gol nel 1° tempo", "Over 0,5 2T": () => "almeno un gol nel 2° tempo", "Multigol 1-3 PT": () => "da 1 a 3 gol nel 1° tempo", "1 PT o Over 1,5 PT": () => "casa avanti al 1° tempo o 2 gol nel 1° tempo" };
   const what = (l) => (WHAT[l.m] ? WHAT[l.m](l) : "");
+  // stemma della squadra (ESPN); senza stemma un cerchio con l'iniziale
+  const crest = (url, name, cls) => url
+    ? '<img class="crest' + (cls ? " " + cls : "") + '" src="' + esc(url) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+    : '<span class="crest ph' + (cls ? " " + cls : "") + '" aria-hidden="true">' + esc(plain(name).charAt(0)) + "</span>";
+  const bar = (p, dark, lab) => '<div class="pb' + (dark ? " d" : "") + '"><span>' + (lab || "probabilità") + '</span><div class="bar' + (dark ? " d" : "") + '"><i style="width:' + Math.max(2, Math.min(100, p)) + '%"></i></div><span>' + String(p).replace(".", ",") + "%</span></div>";
 
   let D = null, days = [], cur = null, tab = ({ "#singola": "sing", "#marcatori": "marc" })[location.hash] || "bol";
-  const LIVE = {};
+  const LIVE = {}, FLASH = {};
+  const flash = (l) => (FLASH[l.gid] && FLASH[l.gid] > Date.now() ? " flash" : "");
 
   function judge(m, h, a, hh, ha, fin, ht) {
     const r = (v, sure) => ({ v, sure }), t = h + a;
@@ -208,11 +270,11 @@ footer b{color:#fff}
     if (l.hit === true) return '<span class="st ok">✓ PRESA' + (l.res ? " " + esc(l.res) : "") + "</span>";
     if (l.hit === false) return '<span class="st no">✗ PERSA' + (l.res ? " " + esc(l.res) : "") + "</span>";
     const L = LIVE[l.gid];
-    if (!L || L.pre) return '<span class="st gr">da giocare</span>';
+    if (!L || L.pre) return '<span class="st cd">' + esc(countdown(l)) + "</span>";
     const sc = L.h + "-" + L.a, j = judge(l.m, L.h, L.a, L.hh, L.ha, L.fin, L.ht);
     if (j.sure && j.v) return '<span class="st ok">✓ PRESA ' + sc + "</span>";
     if (j.sure) return '<span class="st no">✗ PERSA ' + sc + "</span>";
-    return '<span class="st lv">LIVE ' + sc + " · " + esc(L.clock) + (j.v === true ? " · per ora ✓" : j.v === false ? " · per ora ✗" : "") + "</span>";
+    return '<span class="st lv"><i class="dot"></i>LIVE ' + sc + " · " + esc(L.clock) + (j.v === true ? " · per ora ✓" : j.v === false ? " · per ora ✗" : "") + "</span>";
   }
   function scorer(l) {
     if (l.out === "nc") return { c: "gr", t: "NON CONVOCATO · non conta" };
@@ -221,44 +283,52 @@ footer b{color:#fff}
     if (l.hit === true) return { c: "ok", t: "✓ HA SEGNATO" };
     if (l.hit === false) return { c: "no", t: "✗ NON HA SEGNATO" };
     const L = LIVE[l.gid];
-    if (!L || L.pre) return { c: "gr", t: l.off === "titolare" ? "TITOLARE" : "da giocare" };
+    if (!L || L.pre) return { c: "cd", t: (l.off === "titolare" ? "TITOLARE · " : "") + countdown(l) };
     const me = plain(l.player);
     const g = L.goals.find((x) => (l.aid && String(x.aid) === String(l.aid)) || (me && plain(x.name) === me));
     if (g) return { c: "ok", t: "✓ HA SEGNATO " + g.min };
-    return L.fin ? { c: "no", t: "✗ NON HA SEGNATO" } : { c: "lv", t: "LIVE " + L.h + "-" + L.a + " · " + L.clock + " · non ancora" };
+    return L.fin ? { c: "no", t: "✗ NON HA SEGNATO" } : { c: "lv", live: true, t: "LIVE " + L.h + "-" + L.a + " · " + L.clock + " · non ancora" };
   }
   const scHit = (l) => { const s = scorer(l); return s.c === "ok" ? true : s.c === "no" ? false : (l.out || l.rinv) ? null : undefined; };
   const outcome = (legs, f) => { const v = legs.filter((l) => !l.rinv && !l.out).map(f); return v.some((x) => x === false) ? false : v.length && v.every((x) => x === true) ? true : null; };
 
   function legCard(l) {
-    return '<div class="card"><div class="row1"><span>' + esc(l.time) + " · " + flags(l) + esc(l.comp) + "</span>" + legState(l) + "</div>" +
-      '<div class="big">' + esc(l.home) + " - " + esc(l.away) + "</div>" +
-      '<div class="row3"><div class="what"><span class="pk">' + esc(l.m) + "</span>" + esc(what(l)) + '</div><div class="q">' + n2(l.q) + "</div></div></div>";
+    return '<div class="card' + flash(l) + '"><div class="row1"><span>' + esc(l.time) + " · " + flags(l) + esc(l.comp) + "</span>" + legState(l) + "</div>" +
+      '<div class="teams"><div class="big mt">' + crest(l.hl, l.home) + "<span>" + esc(l.home) + '</span></div><div class="big mt">' + crest(l.al, l.away) + "<span>" + esc(l.away) + "</span></div></div>" +
+      '<div class="row3"><div class="what"><span class="pk">' + esc(l.m) + "</span>" + esc(what(l)) + '</div><div class="q">' + n2(l.q) + "</div></div>" +
+      bar(l.fp) + "</div>";
   }
   const none = (s, def) => '<div class="none">' + esc(s ? s.none : def) + "</div>";
 
   function record(key) {
     const done = days.filter((d) => !D.days[d].esempio);
     let g = 0, w = 0, u = 0;
+    const seq = [];
     for (const d of done) {
-      const s = D.days[d][key]; if (!s || !s.legs || s.hit == null) continue;
+      const s = D.days[d][key];
+      if (!s || !s.legs) { if (d < todayIso()) seq.push({ d, c: "n", t: "–" }); continue; }
+      if (s.hit == null) continue;
       g++; if (s.hit) w++; if (key !== "marc") u += s.hit ? (s.qv || s.qt) - 1 : -1;
+      seq.push({ d, c: s.hit ? "w" : "l", t: s.hit ? "✓" : "✗" });
     }
     const lab = { bol: "LE BOLLETTE", sing: "LE SINGOLE", marc: "LE BOLLETTE MARCATORI" }[key];
     let h = '<div class="rech">COME STANNO ANDANDO ' + lab + "</div>";
     if (!g) return h + '<div class="note">I primi risultati arrivano dopo le prime giornate.</div>';
-    return h + '<div class="rec"><div>GIOCATE<b>' + g + "</b></div><div>VINTE<b>" + w + " · " + Math.round(100 * w / g) + "%</b></div>" +
-      (key === "marc" ? "<div>QUOTE<b>—</b></div>" : '<div>UTILE CON 1 €<b class="' + (u >= 0 ? "pos" : "neg") + '">' + (u >= 0 ? "+" : "") + n2(u) + "</b></div>") + "</div>";
+    const last = seq.slice(-10);
+    return h + '<div class="rec"><div class="nums"><div>GIOCATE<b>' + g + "</b></div><div>VINTE<b>" + w + " · " + Math.round(100 * w / g) + "%</b></div>" +
+      (key === "marc" ? "<div>QUOTE<b>—</b></div>" : '<div>UTILE CON 1 €<b class="' + (u >= 0 ? "pos" : "neg") + '">' + (u >= 0 ? "+" : "") + n2(u) + "</b></div>") + "</div>" +
+      '<div class="dots">' + last.map((x) => '<span class="' + x.c + '" title="' + esc(shortDay(x.d)) + '">' + x.t + "</span>").join("") + "</div>" +
+      '<div class="dl">ultime ' + last.length + " giornate · la più recente a destra</div></div>";
   }
 
   function viewBol(s) {
     if (!s || s.none) return none(s, "La bolletta di oggi arriva in mattinata.");
-    let h = '<div class="sum"><div><div class="t">BOLLETTA CONSIGLIATA</div><div class="s">' + s.legs.length + " partite · probabilità " + s.p + '%</div></div><div class="board">' + n2(s.qt) + "</div></div>";
+    let h = '<div class="sum"><div class="top"><div><div class="t">BOLLETTA CONSIGLIATA</div><div class="s">' + s.legs.length + ' partite · 10 € ne pagano ' + n2(10 * s.qt) + '</div></div><div class="board">' + n2(s.qt) + "</div></div>" + bar(s.p, true, "probabilità bolletta") + "</div>";
     h += s.legs.map(legCard).join("");
     const o = outcome(s.legs, legHit);
     if (o === true) h += '<div class="out ok"><span>✓ BOLLETTA VINTA</span><span>10 € → ' + n2(10 * (s.qv || s.qt)) + " €</span></div>";
     else if (o === false) h += '<div class="out no"><span>✗ BOLLETTA PERSA</span></div>';
-    else h += '<div class="note">Con 10 €, se escono tutte, ne tornano ' + n2(10 * s.qt) + ". Quote viste al momento della scelta: le tue possono essere un po' diverse. Partita rinviata = non conta.</div>";
+    h += '<div class="note">Quote e probabilità del bookmaker viste al momento della scelta: le tue possono essere un po\' diverse. Partita rinviata = non conta.</div>';
     return h;
   }
   function viewSing(s) {
@@ -266,21 +336,23 @@ footer b{color:#fff}
     const l = s.legs[0], L = LIVE[l.gid];
     const sc = l.res ? l.res : (L && !L.pre ? L.h + "-" + L.a : "VS");
     const o = outcome(s.legs, legHit);
-    let h = '<div class="sing"><div class="hd"><span>LA SINGOLA DEL GIORNO</span><span>' + esc(l.time) + '</span></div><div class="bd">' +
+    let h = '<div class="sing' + flash(l) + '"><div class="hd"><span>LA SINGOLA DEL GIORNO</span><span>' + esc(l.time) + '</span></div><div class="bd">' +
       '<div class="row1"><span>' + flags(l) + esc(l.comp) + "</span>" + legState(l) + "</div>" +
-      '<div class="vs"><span>' + esc(l.home) + '</span><span class="sc">' + esc(sc) + "</span><span>" + esc(l.away) + "</span></div>" +
-      '<div class="row3 sep"><div><span class="pk" style="font-size:18px">' + esc(l.m) + '</span><div class="what" style="margin-top:6px">' + esc(what(l)) + " · probabilità " + s.p + '%</div></div><div class="q" style="font-size:48px;line-height:1">' + n2(l.q) + "</div></div>";
+      '<div class="vs"><span class="tm">' + crest(l.hl, l.home, "lg") + "<span>" + esc(l.home) + '</span></span><span class="sc">' + esc(sc) + '</span><span class="tm r">' + crest(l.al, l.away, "lg") + "<span>" + esc(l.away) + "</span></span></div>" +
+      '<div class="row3 sep"><div><span class="pk" style="font-size:18px">' + esc(l.m) + '</span><div class="what" style="margin-top:6px">' + esc(what(l)) + '</div></div><div class="q" style="font-size:48px;line-height:1">' + n2(l.q) + "</div></div>" +
+      bar(s.p);
     if (o === true) h += '<div class="out ok"><span>✓ SINGOLA VINTA</span><span>10 € → ' + n2(10 * l.q) + " €</span></div>";
     else if (o === false) h += '<div class="out no"><span>✗ SINGOLA PERSA</span></div>';
     return h + "</div></div>";
   }
   function plCard(l, n, x3) {
     const s = scorer(l);
-    return '<div class="card' + (x3 ? " x3" : "") + '"><div class="pl"><div class="num">' + n + '</div><div style="flex:1;min-width:0">' +
+    return '<div class="card' + (x3 ? " x3" : "") + flash(l) + '"><div class="pl"><div class="num">' + n + '</div><div style="flex:1;min-width:0">' +
       '<div class="big" style="font-size:22px">' + esc(l.player) + "</div>" +
-      '<div class="row1" style="justify-content:flex-start"><span>' + esc(l.time) + " · " + esc(tc(l.home)) + " - " + esc(tc(l.away)) + "</span></div>" +
+      '<div class="row1" style="justify-content:flex-start;flex-wrap:wrap;gap:4px 6px"><span>' + esc(l.time) + "</span>" + crest(l.hl, l.home, "sm") + "<span>" + esc(tc(l.home)) + " -</span>" + crest(l.al, l.away, "sm") + "<span>" + esc(tc(l.away)) + "</span></div>" +
       '<div class="tag">' + (x3 ? "PER LA VERSIONE DA 3 · " : "") + (l.top ? "TOP" : "SCELTA DEL GIORNO") + '</div></div><div class="q" style="font-size:30px">' + l.est + "%</div></div>" +
-      '<div class="row1"><span>' + flags(l) + esc(l.comp) + '</span><span class="st ' + s.c + '">' + esc(s.t) + "</span></div></div>";
+      bar(l.est, false, "segna") +
+      '<div class="row1"><span>' + flags(l) + esc(l.comp) + '</span><span class="st ' + s.c + '">' + (s.live ? '<i class="dot"></i>' : "") + esc(s.t) + "</span></div></div>";
   }
   function viewMarc(m) {
     if (!m || m.none) return none(m, "I marcatori di oggi arrivano in mattinata.");
@@ -312,7 +384,7 @@ footer b{color:#fff}
     if (!D || !D.days[cur]) return;
     const d = D.days[cur];
     const legs = [].concat((d.bol && d.bol.legs) || [], (d.sing && d.sing.legs) || [], (d.marc && d.marc.legs) || [], d.marc && d.marc.extra ? [d.marc.extra] : []);
-    const need = [...new Set(legs.filter((l) => l.gid && l.hit == null && !l.rinv && !l.out && Date.now() >= new Date(l.date + "T" + l.time + ":00").getTime() - 10 * 60e3).map((l) => l.gid))];
+    const need = [...new Set(legs.filter((l) => l.gid && l.hit == null && !l.rinv && !l.out && Date.now() >= kickoff(l) - 10 * 60e3).map((l) => l.gid))];
     for (const g of need) {
       if (LIVE[g] && LIVE[g].fin) continue;
       try {
@@ -326,6 +398,8 @@ footer b{color:#fff}
         const goals = (j.keyEvents || []).filter((k) => k.scoringPlay && !/own/i.test((k.type && (k.type.type || k.type.text)) || "") && !/own goal/i.test(k.text || ""))
           .map((k) => { const a = (k.participants && k.participants[0] && k.participants[0].athlete) || {}; return { aid: a.id, name: a.displayName, min: (k.clock && k.clock.displayValue) || "" }; });
         const per = c.status.period || 0, post = st.state === "post", h = parseInt(sc.home.score || 0, 10), a = parseInt(sc.away.score || 0, 10);
+        const old = LIVE[g];
+        if (old && !old.pre && (old.h !== h || old.a !== a)) FLASH[g] = Date.now() + 3000;   // gol: la scheda si illumina
         LIVE[g] = { pre: st.state === "pre", fin: st.completed === true || post, ht: per >= 2 || st.name === "STATUS_HALFTIME" || post,
           clock: st.name === "STATUS_HALFTIME" ? "intervallo" : (c.status.displayClock || st.shortDetail || ""), h, a,
           hh: per >= 2 || post ? ls(sc.home) : (per === 1 ? h : null), ha: per >= 2 || post ? ls(sc.away) : (per === 1 ? a : null), goals };
@@ -343,7 +417,9 @@ footer b{color:#fff}
     const t = todayIso();
     cur = days.includes(t) ? t : (days.filter((d) => d <= t).pop() || days[days.length - 1]);
     $("#upd").textContent = "Aggiornata il " + (D.upd || "");
-    render(); poll(); setInterval(poll, 60e3);
+    render(); poll();
+    setInterval(poll, 45e3);
+    setInterval(() => { if (!document.hidden) render(); }, 30e3);   // conto alla rovescia
   }).catch(() => { $("#main").innerHTML = '<div class="none">Dati non raggiungibili: riprova tra poco.</div>'; });
 })();
 </script>
