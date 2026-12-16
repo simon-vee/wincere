@@ -67,6 +67,9 @@ main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:
 .rec b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;color:#fff;letter-spacing:0}
 .rec b.pos{color:var(--lime)}.rec b.neg{color:#ffb4a8}
 .rech{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;color:var(--mut);letter-spacing:.08em;margin-top:10px}
+.fl{display:inline-block;width:19px;height:13px;border-radius:2px;overflow:hidden;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
+.fl svg,.fl img{display:block;width:100%;height:100%;object-fit:cover}
+.fl+.fl{margin-left:-2px}
 footer{position:relative;padding:14px 20px 22px;font-size:12px;color:var(--mut);text-align:center;line-height:1.6}
 footer b{color:#fff}
 </style>
@@ -100,6 +103,73 @@ footer b{color:#fff}
   const GG = ["DOM", "LUN", "MAR", "MER", "GIO", "VEN", "SAB"];
   const shortDay = (d) => { const x = new Date(d + "T12:00:00"); return GG[x.getDay()] + " " + d.slice(8, 10) + "/" + d.slice(5, 7); };
   const todayIso = () => { const x = new Date(Date.now() - 6 * 3600e3); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+  const stars = [[2.1, 1], [2.02, 1.3], [1.8, 1.52], [1.5, 1.6], [1.2, 1.52], [0.98, 1.3], [0.9, 1], [0.98, 0.7], [1.2, 0.48], [1.5, 0.4], [1.8, 0.48], [2.02, 0.7]];
+  const SVG = {
+    it: '<rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/>',
+    fr: '<rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/>',
+    de: '<rect width="3" height=".67" fill="#000"/><rect y=".66" width="3" height=".67" fill="#dd0000"/><rect y="1.32" width="3" height=".68" fill="#ffce00"/>',
+    es: '<rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/>',
+    en: '<rect width="3" height="2" fill="#fff"/><rect x="1.3" width=".4" height="2" fill="#ce1124"/><rect y=".8" width="3" height=".4" fill="#ce1124"/>',
+    nl: '<rect width="3" height=".67" fill="#ae1c28"/><rect y=".66" width="3" height=".67" fill="#fff"/><rect y="1.32" width="3" height=".68" fill="#21468b"/>',
+    pt: '<rect width="3" height="2" fill="#ff0000"/><rect width="1.2" height="2" fill="#006600"/><circle cx="1.2" cy="1" r=".36" fill="#ffcc00"/><circle cx="1.2" cy="1" r=".22" fill="#ff0000"/>',
+    br: '<rect width="3" height="2" fill="#009c3b"/><polygon points="1.5,.18 2.75,1 1.5,1.82 .25,1" fill="#ffdf00"/><circle cx="1.5" cy="1" r=".42" fill="#002776"/>',
+    eu: '<rect width="3" height="2" fill="#003399"/>' + stars.map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r=".08" fill="#ffcc00"/>').join(""),
+    wd: '<rect width="3" height="2" fill="#dbe7f7"/><circle cx="1.5" cy="1" r=".7" fill="none" stroke="#2453d4" stroke-width=".12"/><path d="M.8 1h1.4M1.5 .3c-.45.4-.45 1 0 1.4M1.5 .3c.45.4.45 1 0 1.4" fill="none" stroke="#2453d4" stroke-width=".1"/>',
+    sc: '<rect width="3" height="2" fill="#005eb8"/><path d="M0 0L3 2M3 0L0 2" stroke="#fff" stroke-width=".32"/>',
+    be: '<rect width="1" height="2" fill="#000"/><rect x="1" width="1" height="2" fill="#fdda24"/><rect x="2" width="1" height="2" fill="#ef3340"/>',
+    tr: '<rect width="3" height="2" fill="#e30a17"/><circle cx="1.25" cy="1" r=".5" fill="#fff"/><circle cx="1.38" cy="1" r=".4" fill="#e30a17"/><circle cx="1.98" cy="1" r=".16" fill="#fff"/>',
+    gr: '<rect width="3" height="2" fill="#0d5eaf"/><rect y=".222" width="3" height=".222" fill="#fff"/><rect y=".667" width="3" height=".222" fill="#fff"/><rect y="1.111" width="3" height=".222" fill="#fff"/><rect y="1.556" width="3" height=".222" fill="#fff"/><rect width="1.111" height="1.111" fill="#0d5eaf"/><rect x=".444" width=".222" height="1.111" fill="#fff"/><rect y=".444" width="1.111" height=".222" fill="#fff"/>',
+    at: '<rect width="3" height="2" fill="#ed2939"/><rect y=".667" width="3" height=".667" fill="#fff"/>',
+    dk: '<rect width="3" height="2" fill="#c8102e"/><rect x=".9" width=".3" height="2" fill="#fff"/><rect y=".85" width="3" height=".3" fill="#fff"/>',
+    xx: '<rect width="3" height="2" fill="#e5e7eb"/>'
+  };
+  function country(comp) {
+    const c = plainC(comp);
+    if (!c) return "xx";
+    if (/BRASIL/.test(c)) return "br";
+    // campionati aggiunti il 23/11/2026: prima di Inghilterra (PREMIERSHIP, CHAMPIONSHIP) e Germania (BUNDESLIGA)
+    if (/SCOZ/.test(c)) return "sc";
+    if (/AUSTRIA/.test(c)) return "at";
+    if (/BELG/.test(c)) return "be";
+    if (/TURC|SUPER LIG/.test(c)) return "tr";
+    if (/GREC/.test(c)) return "gr";
+    if (/DANES|DANIMARCA/.test(c)) return "dk";
+    if (/CHAMPIONSHIP|PREMIER|LEAGUE ONE|LEAGUE TWO|FA CUP|CARABAO|EFL|INGHILTERRA/.test(c)) return "en";
+    if (/CHAMPIONS|EUROPA LEAGUE|CONFERENCE|NATIONS LEAGUE|EUROPEI|UEFA|SUPERCOPPA EUROPEA/.test(c)) return "eu";
+    if (/MONDIAL|AMICHEVOL|QUALIFICAZ|NAZIONAL/.test(c)) return "wd";
+    if (/^SERIE [ABC]\b|COPPA ITALIA|SUPERCOPPA ITALIANA|ITALIA/.test(c)) return "it";
+    if (/^LIGA\b|LALIGA|SEGUNDA|COPPA DEL RE|SPAGNA/.test(c)) return "es";
+    if (/BUNDESLIGA|DFB|GERMANIA/.test(c)) return "de";
+    if (/LIGUE|FRANCIA/.test(c)) return "fr";
+    if (/EREDIVISIE|EERSTE|OLANDA/.test(c)) return "nl";
+    if (/PRIMEIRA|PORTOGALLO|PORTUGAL/.test(c)) return "pt";
+    return "xx";
+  }
+  const plainC = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/\s+/g, " ").trim();
+  // nazionali: nome italiano → codice della bandiera (immagini di flagcdn.com)
+  const NATS = { "ITALIA": "it", "FRANCIA": "fr", "GERMANIA": "de", "SPAGNA": "es", "INGHILTERRA": "gb-eng", "SCOZIA": "gb-sct", "GALLES": "gb-wls", "IRLANDA DEL NORD": "gb-nir",
+    "IRLANDA": "ie", "PORTOGALLO": "pt", "OLANDA": "nl", "PAESI BASSI": "nl", "BELGIO": "be", "SVIZZERA": "ch", "AUSTRIA": "at", "DANIMARCA": "dk", "SVEZIA": "se", "NORVEGIA": "no",
+    "FINLANDIA": "fi", "ISLANDA": "is", "POLONIA": "pl", "REPUBBLICA CECA": "cz", "CECHIA": "cz", "SLOVACCHIA": "sk", "UNGHERIA": "hu", "ROMANIA": "ro", "BULGARIA": "bg", "GRECIA": "gr",
+    "TURCHIA": "tr", "CROAZIA": "hr", "SERBIA": "rs", "SLOVENIA": "si", "BOSNIA": "ba", "BOSNIA ERZEGOVINA": "ba", "MONTENEGRO": "me", "ALBANIA": "al", "MACEDONIA DEL NORD": "mk",
+    "MACEDONIA": "mk", "KOSOVO": "xk", "UCRAINA": "ua", "BIELORUSSIA": "by", "RUSSIA": "ru", "MOLDAVIA": "md", "GEORGIA": "ge", "ARMENIA": "am", "AZERBAIGIAN": "az", "KAZAKISTAN": "kz",
+    "ESTONIA": "ee", "LETTONIA": "lv", "LITUANIA": "lt", "LUSSEMBURGO": "lu", "LIECHTENSTEIN": "li", "ANDORRA": "ad", "SAN MARINO": "sm", "MALTA": "mt", "CIPRO": "cy", "ISRAELE": "il",
+    "GIBILTERRA": "gi", "FAR OER": "fo", "ISOLE FAROE": "fo", "BRASILE": "br", "ARGENTINA": "ar", "URUGUAY": "uy", "COLOMBIA": "co", "CILE": "cl", "PERU": "pe", "ECUADOR": "ec",
+    "PARAGUAY": "py", "VENEZUELA": "ve", "BOLIVIA": "bo", "MESSICO": "mx", "STATI UNITI": "us", "USA": "us", "CANADA": "ca", "GIAPPONE": "jp", "COREA DEL SUD": "kr", "AUSTRALIA": "au",
+    "MAROCCO": "ma", "SENEGAL": "sn", "NIGERIA": "ng", "EGITTO": "eg", "TUNISIA": "tn", "ALGERIA": "dz", "GHANA": "gh", "CAMERUN": "cm", "COSTA D AVORIO": "ci", "ARABIA SAUDITA": "sa",
+    "IRAN": "ir", "QATAR": "qa", "NUOVA ZELANDA": "nz", "SUDAFRICA": "za", "COSTA RICA": "cr", "PANAMA": "pa", "GIAMAICA": "jm", "HONDURAS": "hn", "CAPO VERDE": "cv" };
+  const natCode = (t) => { const k = plain(t).replace(/ (F|U21|U19|U20)$/, ""); return NATS[k] || null; };
+  const flagSvg = (k) => '<span class="fl"><svg viewBox="0 0 3 2" aria-hidden="true">' + SVG[k] + "</svg></span>";
+  const flagImg = (c) => '<span class="fl"><img src="https://flagcdn.com/w40/' + c + '.png" alt=""></span>';
+  // bandiera della competizione; per le nazionali le bandiere delle due squadre
+  function flags(l) {
+    const k = country(l.comp);
+    if (k === "wd") {
+      const a = natCode(l.home), b = natCode(l.away);
+      if (a || b) return (a ? flagImg(a) : flagSvg("wd")) + (b ? flagImg(b) : flagSvg("wd"));
+      return flagSvg("wd");
+    }
+    return k === "xx" ? "" : flagSvg(k);
+  }
   const WHAT = { "1X": (l) => tc(l.home) + " vince o pareggia", "X2": (l) => tc(l.away) + " vince o pareggia", "1": (l) => "vince " + tc(l.home), "2": (l) => "vince " + tc(l.away),
     "Over 1,5": () => "almeno 2 gol", "Over 2,5": () => "almeno 3 gol", "Under 2,5": () => "al massimo 2 gol", "Under 3,5": () => "al massimo 3 gol", "Goal": () => "segnano tutte e due",
     "Over 0,5 PT": () => "almeno un gol nel 1° tempo", "Over 0,5 2T": () => "almeno un gol nel 2° tempo", "Multigol 1-3 PT": () => "da 1 a 3 gol nel 1° tempo", "1 PT o Over 1,5 PT": () => "casa avanti al 1° tempo o 2 gol nel 1° tempo" };
@@ -161,7 +231,7 @@ footer b{color:#fff}
   const outcome = (legs, f) => { const v = legs.filter((l) => !l.rinv && !l.out).map(f); return v.some((x) => x === false) ? false : v.length && v.every((x) => x === true) ? true : null; };
 
   function legCard(l) {
-    return '<div class="card"><div class="row1"><span>' + esc(l.time) + " · " + esc(l.comp) + "</span>" + legState(l) + "</div>" +
+    return '<div class="card"><div class="row1"><span>' + esc(l.time) + " · " + flags(l) + esc(l.comp) + "</span>" + legState(l) + "</div>" +
       '<div class="big">' + esc(l.home) + " - " + esc(l.away) + "</div>" +
       '<div class="row3"><div class="what"><span class="pk">' + esc(l.m) + "</span>" + esc(what(l)) + '</div><div class="q">' + n2(l.q) + "</div></div></div>";
   }
@@ -197,7 +267,7 @@ footer b{color:#fff}
     const sc = l.res ? l.res : (L && !L.pre ? L.h + "-" + L.a : "VS");
     const o = outcome(s.legs, legHit);
     let h = '<div class="sing"><div class="hd"><span>LA SINGOLA DEL GIORNO</span><span>' + esc(l.time) + '</span></div><div class="bd">' +
-      '<div class="row1"><span>' + esc(l.comp) + "</span>" + legState(l) + "</div>" +
+      '<div class="row1"><span>' + flags(l) + esc(l.comp) + "</span>" + legState(l) + "</div>" +
       '<div class="vs"><span>' + esc(l.home) + '</span><span class="sc">' + esc(sc) + "</span><span>" + esc(l.away) + "</span></div>" +
       '<div class="row3 sep"><div><span class="pk" style="font-size:18px">' + esc(l.m) + '</span><div class="what" style="margin-top:6px">' + esc(what(l)) + " · probabilità " + s.p + '%</div></div><div class="q" style="font-size:48px;line-height:1">' + n2(l.q) + "</div></div>";
     if (o === true) h += '<div class="out ok"><span>✓ SINGOLA VINTA</span><span>10 € → ' + n2(10 * l.q) + " €</span></div>";
@@ -210,7 +280,7 @@ footer b{color:#fff}
       '<div class="big" style="font-size:22px">' + esc(l.player) + "</div>" +
       '<div class="row1" style="justify-content:flex-start"><span>' + esc(l.time) + " · " + esc(tc(l.home)) + " - " + esc(tc(l.away)) + "</span></div>" +
       '<div class="tag">' + (x3 ? "PER LA VERSIONE DA 3 · " : "") + (l.top ? "TOP" : "SCELTA DEL GIORNO") + '</div></div><div class="q" style="font-size:30px">' + l.est + "%</div></div>" +
-      '<div class="row1"><span>' + esc(l.comp) + '</span><span class="st ' + s.c + '">' + esc(s.t) + "</span></div></div>";
+      '<div class="row1"><span>' + flags(l) + esc(l.comp) + '</span><span class="st ' + s.c + '">' + esc(s.t) + "</span></div></div>";
   }
   function viewMarc(m) {
     if (!m || m.none) return none(m, "I marcatori di oggi arrivano in mattinata.");
