@@ -372,12 +372,12 @@ footer b{color:#fff}
     const o = outcome(s.legs, legHit);
     if (o === true) h += '<div class="out ok"><span>✓ BOLLETTA VINTA</span><span>10 € → ' + n2(10 * (s.qv || s.qt)) + " €</span></div>";
     else if (o === false) h += '<div class="out no"><span>✗ BOLLETTA PERSA</span></div>';
-    h += '<button class="share" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>CONDIVIDI LA BOLLETTA</button>';
+    h += SHB(["bol", "CONDIVIDI LA BOLLETTA"]);
     h += '<div class="note">Quote e probabilità del bookmaker viste al momento della scelta: le tue possono essere un po\' diverse. Partita rinviata = non conta.</div>';
     return h;
   }
 
-  // CONDIVIDI LA BOLLETTA (17/12/2026, chiesto dall'utente): immagine 1080 px da mandare su WhatsApp
+  // CONDIVIDI: strumenti per disegnare le immagini da mandare su WhatsApp
   const loadImg = (u) => new Promise((ok) => { if (!u) return ok(null); const i = new Image(); i.crossOrigin = "anonymous"; i.referrerPolicy = "no-referrer"; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = u; setTimeout(() => ok(null), 6000); });
   function rr(x, c, X, Y, w, h, r, fill) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); x.fillStyle = fill; x.fill(); }
   function shield(x, X, Y, sz, name) {
@@ -387,14 +387,25 @@ footer b{color:#fff}
     x.fillStyle = "#d9f45a"; x.font = '800 13px "Barlow Condensed", sans-serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(plain(name).charAt(0), 12, 15); x.restore();
   }
   const fit = (x, t, max) => { let s = t; while (x.measureText(s).width > max && s.length > 3) s = s.slice(0, -2); return s === t ? t : s.trim() + "…"; };
-  async function shareBol() {
-    const btn = $("#share"), d = D.days[cur], s = d.bol;
+  const SHB = (lab) => '<button class="share" id="share" data-k="' + lab[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>' + lab[1] + "</button>";
+  // stato della formazione come testo e colore (per l'immagine)
+  function fmTxt(l) {
+    if (l.out === "nc" || l.off === "non convocato") return ["NON CONVOCATO", "#4b6157", "#e5ece8"];
+    if (l.off === "titolare") return ["TITOLARE ✓", "#17663a", "#e3f6e9"];
+    if (l.off === "panchina") return ["IN PANCHINA", "#9a4b00", "#fdebd3"];
+    if (l.hit != null || l.rinv || l.out || Date.now() >= kickoff(l)) return null;
+    return ["FORMAZIONE NON ANCORA UFFICIALE", "#4b6157", "#e5ece8"];
+  }
+  // CONDIVIDI (17/12/2026, chiesto dall'utente): immagine 1080 px della bolletta, della singola o dei marcatori
+  async function shareImg(kind) {
+    const btn = $("#share"), d = D.days[cur], s = d[kind];
     if (!s || !s.legs) return;
     btn.disabled = true;
     try {
       try { await Promise.all(['800 40px "Barlow Condensed"', '700 40px "Barlow Condensed"', '600 30px Barlow', '500 30px Barlow'].map((f) => document.fonts.load(f))); } catch (e) { /* font di riserva */ }
-      const imgs = await Promise.all(s.legs.flatMap((l) => [loadImg(l.hl), loadImg(l.al)]));
-      const W = 1080, LH = 300, H = 330 + s.legs.length * (LH + 24) + 300;
+      const legs = kind === "marc" ? s.legs.concat(s.extra ? [s.extra] : []) : s.legs;
+      const imgs = await Promise.all(legs.flatMap((l) => [loadImg(l.hl), loadImg(l.al), kind === "marc" ? loadImg(l.ph) : Promise.resolve(null)]));
+      const W = 1080, LH = kind === "marc" ? 280 : 300, H = 330 + legs.length * (LH + 24) + 300;
       const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       const x = cv.getContext("2d");
       x.fillStyle = "#0e3a28"; x.fillRect(0, 0, W, H);
@@ -404,41 +415,89 @@ footer b{color:#fff}
       x.font = '800 96px "Barlow Condensed", sans-serif'; x.fillStyle = "#fff"; x.fillText("WINCERE", 60, 140);
       const ww = x.measureText("WINCERE").width; x.fillStyle = "#d9f45a"; x.fillText(".", 60 + ww, 140);
       x.textAlign = "right"; x.font = '700 44px "Barlow Condensed", sans-serif'; x.fillStyle = "#fff"; x.fillText(shortDay(cur).toUpperCase(), W - 60, 136);
-      x.textAlign = "left"; x.font = '700 40px "Barlow Condensed", sans-serif'; x.fillStyle = "#d9f45a"; x.fillText("BOLLETTA CONSIGLIATA", 60, 230);
-      x.font = '500 30px Barlow, sans-serif'; x.fillStyle = "#b5cdbf"; x.fillText(s.legs.length + " partite · probabilità " + s.p + "%", 60, 278);
+      const pc = (v) => String(v).replace(".", ",");
+      const TIT = { bol: "BOLLETTA CONSIGLIATA", sing: "LA SINGOLA DEL GIORNO", marc: "BOLLETTA MARCATORI" }[kind];
+      const SUB = kind === "bol" ? s.legs.length + " partite · probabilità " + s.p + "%" : kind === "sing" ? "una partita · probabilità " + s.p + "%"
+        : "con " + s.legs.length + ": " + pc(s.p) + "%" + (s.extra ? " · con 3: " + pc(s.p3) + "%" : "") + " · probabilità che segnino tutti";
+      x.textAlign = "left"; x.font = '700 40px "Barlow Condensed", sans-serif'; x.fillStyle = "#d9f45a"; x.fillText(TIT, 60, 230);
+      x.font = '500 30px Barlow, sans-serif'; x.fillStyle = "#b5cdbf"; x.fillText(SUB, 60, 278);
       let y = 330;
-      s.legs.forEach((l, i) => {
-        rr(x, null, 60, y, W - 120, LH, 28, "#fff");
-        x.font = '600 28px Barlow, sans-serif'; x.fillStyle = "#4b6157"; x.textAlign = "left"; x.fillText(l.time + " · " + l.comp, 100, y + 52);
-        const h = legHit(l);
-        if (h === true || h === false || l.rinv) {
-          x.textAlign = "right"; x.font = '800 32px "Barlow Condensed", sans-serif'; x.fillStyle = l.rinv ? "#4b6157" : h ? "#17663a" : "#b42318";
-          x.fillText(l.rinv ? "RINVIATA" : (h ? "✓ PRESA " : "✗ PERSA ") + (l.res || ""), W - 100, y + 52);
+      legs.forEach((l, i) => {
+        const third = kind === "marc" && s.extra && l === s.extra;
+        rr(x, null, 60, y, W - 120, LH, 28, third ? "#dfe9e3" : "#fff");
+        if (kind === "marc") {
+          // foto (o iniziali) con il numero
+          const cx = 175, cy = y + 120, R = 80, ph = imgs[3 * i + 2];
+          x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 7); x.closePath(); x.fillStyle = "#0e3a28"; x.fill(); x.clip();
+          if (ph) { try { const k = Math.max(2 * R / ph.width, 2 * R / ph.height), w = ph.width * k, h = ph.height * k; x.fillStyle = "#e5ece8"; x.fillRect(cx - R, cy - R, 2 * R, 2 * R); x.drawImage(ph, cx - w / 2, cy - R - (h - 2 * R) * 0.18, w, h); } catch (e) { /* senza foto */ } }
+          else { x.fillStyle = "#d9f45a"; x.font = '800 64px "Barlow Condensed", sans-serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(plain(l.player).split(" ").filter(Boolean).map((w) => w.charAt(0)).slice(0, 2).join(""), cx, cy + 2); x.textBaseline = "alphabetic"; }
+          x.restore(); x.lineWidth = 6; x.strokeStyle = "#0e3a28"; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
+          const nb = third ? "+3" : String(i + 1); x.font = '800 34px "Barlow Condensed", sans-serif'; const nw = Math.max(52, x.measureText(nb).width + 26);
+          rr(x, null, cx - R - 8, cy - R - 8, nw, 52, 26, "#d9f45a"); x.fillStyle = "#0b2017"; x.textAlign = "center"; x.fillText(nb, cx - R - 8 + nw / 2, cy - R + 30);
+          const X0 = 290;
+          x.textAlign = "left"; x.font = '800 50px "Barlow Condensed", sans-serif'; x.fillStyle = "#0b2017"; x.fillText(fit(x, l.player, W - X0 - 250), X0, y + 70);
+          const f = fmTxt(l);
+          if (f) { x.font = '800 26px "Barlow Condensed", sans-serif'; const fw = x.measureText(f[0]).width + 24; rr(x, null, X0, y + 88, fw, 38, 8, f[2]); x.fillStyle = f[1]; x.fillText(f[0], X0 + 12, y + 116); }
+          const sd = l.side === "h" || l.side === "a", tim = sd ? (l.side === "h" ? imgs[3 * i] : imgs[3 * i + 1]) : null, team = sd ? (l.side === "h" ? l.home : l.away) : "";
+          if (sd) {
+            if (tim) { try { x.drawImage(tim, X0, y + 142, 40, 40); } catch (e) { shield(x, X0, y + 140, 40, team); } } else shield(x, X0, y + 140, 40, team);
+            x.font = '500 30px Barlow, sans-serif'; x.fillStyle = "#0b2017"; x.fillText("gioca nel", X0 + 52, y + 174);
+            const gw = x.measureText("gioca nel ").width; x.font = '800 36px "Barlow Condensed", sans-serif'; x.fillText(fit(x, team, W - X0 - 52 - gw - 250), X0 + 52 + gw, y + 174);
+            x.font = '600 26px Barlow, sans-serif'; x.fillStyle = "#4b6157"; x.fillText(fit(x, "contro " + tc(l.side === "h" ? l.away : l.home) + (l.side === "h" ? " · in casa" : " · fuori casa") + " · " + l.time, W - X0 - 120), X0, y + 222);
+          } else { x.font = '600 26px Barlow, sans-serif'; x.fillStyle = "#4b6157"; x.fillText(fit(x, l.time + " · " + tc(l.home) + " - " + tc(l.away), W - X0 - 120), X0, y + 174); }
+          x.font = '600 24px Barlow, sans-serif'; x.fillStyle = "#4b6157"; x.fillText(fit(x, l.comp + (third ? " · per la versione da 3" : ""), W - X0 - 120), X0, y + 258);
+          const sc = scHit(l);
+          x.textAlign = "right"; x.font = '800 84px "Barlow Condensed", sans-serif'; x.fillStyle = "#0b2017"; x.fillText(l.est + "%", W - 100, y + 120);
+          x.font = '600 24px Barlow, sans-serif'; x.fillStyle = "#4b6157"; x.fillText("segna", W - 100, y + 152);
+          if (sc === true || sc === false) { x.font = '800 30px "Barlow Condensed", sans-serif'; x.fillStyle = sc ? "#17663a" : "#b42318"; x.fillText(sc ? "✓ HA SEGNATO" : "✗ NON HA SEGNATO", W - 100, y + 200); }
+        } else {
+          x.font = '600 28px Barlow, sans-serif'; x.fillStyle = "#4b6157"; x.textAlign = "left"; x.fillText(l.time + " · " + l.comp, 100, y + 52);
+          const h = legHit(l);
+          if (h === true || h === false || l.rinv) {
+            x.textAlign = "right"; x.font = '800 32px "Barlow Condensed", sans-serif'; x.fillStyle = l.rinv ? "#4b6157" : h ? "#17663a" : "#b42318";
+            x.fillText(l.rinv ? "RINVIATA" : (h ? "✓ PRESA " : "✗ PERSA ") + (l.res || ""), W - 100, y + 52);
+          }
+          [[l.home, imgs[3 * i]], [l.away, imgs[3 * i + 1]]].forEach(([nm, im], k) => {
+            const yy = y + 80 + k * 64;
+            if (im) { try { x.drawImage(im, 100, yy, 50, 50); } catch (e) { shield(x, 100, yy, 50, nm); } } else shield(x, 100, yy - 4, 50, nm);
+            x.textAlign = "left"; x.font = '800 46px "Barlow Condensed", sans-serif'; x.fillStyle = "#0b2017"; x.fillText(fit(x, nm, W - 430), 168, yy + 42);
+          });
+          const py = y + 250;
+          x.font = '800 34px "Barlow Condensed", sans-serif'; const pw = x.measureText(l.m).width + 30;
+          rr(x, null, 100, py - 36, pw, 48, 10, "#0e3a28"); x.fillStyle = "#d9f45a"; x.textAlign = "left"; x.fillText(l.m, 115, py);
+          x.font = '500 28px Barlow, sans-serif'; x.fillStyle = "#0b2017"; x.fillText(fit(x, what(l), W - 420 - pw), 100 + pw + 18, py - 4);
+          x.textAlign = "right"; x.font = '800 64px "Barlow Condensed", sans-serif'; x.fillText(n2(l.q), W - 100, py + 4);
         }
-        [[l.home, imgs[2 * i]], [l.away, imgs[2 * i + 1]]].forEach(([nm, im], k) => {
-          const yy = y + 80 + k * 64;
-          if (im) { try { x.drawImage(im, 100, yy, 50, 50); } catch (e) { shield(x, 100, yy, 50, nm); } } else shield(x, 100, yy - 4, 50, nm);
-          x.textAlign = "left"; x.font = '800 46px "Barlow Condensed", sans-serif'; x.fillStyle = "#0b2017"; x.fillText(fit(x, nm, W - 430), 168, yy + 42);
-        });
-        const py = y + 250;
-        x.font = '800 34px "Barlow Condensed", sans-serif'; const pw = x.measureText(l.m).width + 30;
-        rr(x, null, 100, py - 36, pw, 48, 10, "#0e3a28"); x.fillStyle = "#d9f45a"; x.textAlign = "left"; x.fillText(l.m, 115, py);
-        x.font = '500 28px Barlow, sans-serif'; x.fillStyle = "#0b2017"; x.fillText(fit(x, what(l), W - 420 - pw), 100 + pw + 18, py - 4);
-        x.textAlign = "right"; x.font = '800 64px "Barlow Condensed", sans-serif'; x.fillText(n2(l.q), W - 100, py + 4);
         y += LH + 24;
       });
       rr(x, null, 60, y, W - 120, 150, 28, "#0a2c1e");
-      x.textAlign = "left"; x.font = '700 36px "Barlow Condensed", sans-serif'; x.fillStyle = "#d9f45a"; x.fillText("QUOTA TOTALE", 100, y + 66);
-      x.font = '500 28px Barlow, sans-serif'; x.fillStyle = "#b5cdbf"; x.fillText("10 € ne pagano " + n2(10 * s.qt), 100, y + 110);
-      x.font = '800 104px "Barlow Condensed", sans-serif'; const qw = x.measureText(n2(s.qt)).width + 44;
-      rr(x, null, W - 100 - qw, y + 22, qw, 108, 16, "#000"); x.fillStyle = "#d9f45a"; x.textAlign = "right"; x.fillText(n2(s.qt), W - 122, y + 112);
+      if (kind === "marc") {
+        x.textAlign = "left"; x.font = '700 36px "Barlow Condensed", sans-serif'; x.fillStyle = "#d9f45a"; x.fillText("PROBABILITÀ CHE SEGNINO TUTTI", 100, y + 66);
+        x.font = '500 28px Barlow, sans-serif'; x.fillStyle = "#b5cdbf"; x.fillText("le quote dei marcatori guardale sul tuo sito", 100, y + 110);
+        const t = pc(s.p) + "%"; x.font = '800 96px "Barlow Condensed", sans-serif'; const qw = x.measureText(t).width + 44;
+        rr(x, null, W - 100 - qw, y + 22, qw, 108, 16, "#000"); x.fillStyle = "#d9f45a"; x.textAlign = "right"; x.fillText(t, W - 122, y + 108);
+      } else {
+        const qt = kind === "bol" ? s.qt : s.legs[0].q;
+        x.textAlign = "left"; x.font = '700 36px "Barlow Condensed", sans-serif'; x.fillStyle = "#d9f45a"; x.fillText(kind === "bol" ? "QUOTA TOTALE" : "QUOTA", 100, y + 66);
+        x.font = '500 28px Barlow, sans-serif'; x.fillStyle = "#b5cdbf"; x.fillText("10 € ne pagano " + n2(10 * qt), 100, y + 110);
+        x.font = '800 104px "Barlow Condensed", sans-serif'; const qw = x.measureText(n2(qt)).width + 44;
+        rr(x, null, W - 100 - qw, y + 22, qw, 108, 16, "#000"); x.fillStyle = "#d9f45a"; x.textAlign = "right"; x.fillText(n2(qt), W - 122, y + 112);
+      }
       y += 210;
       x.textAlign = "center"; x.font = '700 32px "Barlow Condensed", sans-serif'; x.fillStyle = "#fff"; x.fillText("simon-vee.github.io/wincere", W / 2, y);
       x.font = '500 24px Barlow, sans-serif'; x.fillStyle = "#9fbcad"; x.fillText("Vietato ai minori di 18 anni · gioca solo quello che puoi permetterti di perdere", W / 2, y + 44);
-      const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
-      const name = "wincere-bolletta-" + cur + ".png", file = new File([blob], name, { type: "image/png" });
+      const wk = kind === "marc" ? legs.filter((l, i) => l.phs === "wiki" && imgs[3 * i + 2]) : [];
+      if (wk.length) { x.font = '500 20px Barlow, sans-serif'; x.fillText(fit(x, "Foto: Wikimedia Commons (" + wk.map((l) => tc(l.player)).join(", ") + ")", W - 120), W / 2, y + 80); }
+      let blob = null;
+      try { blob = await new Promise((ok) => cv.toBlob(ok, "image/png")); } catch (e) { blob = null; }
+      if (!blob) {   // una foto senza permesso blocca l'immagine: rifaccio senza foto
+        if (kind === "marc" && !shareImg.noph) { shareImg.noph = true; legs.forEach((l) => { l._ph = l.ph; l.ph = null; }); try { btn.disabled = false; return await shareImg(kind); } finally { legs.forEach((l) => { l.ph = l._ph; delete l._ph; }); shareImg.noph = false; } }
+        return;
+      }
+      const NM = { bol: ["bolletta", "la bolletta del giorno", "La bolletta di WINCERE", "#bolletta"], sing: ["singola", "la singola del giorno", "La singola di WINCERE", ""], marc: ["marcatori", "i marcatori del giorno", "I marcatori di WINCERE", "#marcatori"] }[kind];
+      const name = "wincere-" + NM[0] + "-" + cur + ".png", file = new File([blob], name, { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: "WINCERE · la bolletta del giorno", text: "La bolletta di WINCERE: " + location.origin + location.pathname + "#bolletta" }); } catch (e) { /* annullato */ }
+        try { await navigator.share({ files: [file], title: "WINCERE · " + NM[1], text: NM[2] + ": " + location.origin + location.pathname + NM[3] }); } catch (e) { /* annullato */ }
       } else {
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -457,7 +516,7 @@ footer b{color:#fff}
       bar(s.p);
     if (o === true) h += '<div class="out ok"><span>✓ SINGOLA VINTA</span><span>10 € → ' + n2(10 * l.q) + " €</span></div>";
     else if (o === false) h += '<div class="out no"><span>✗ SINGOLA PERSA</span></div>';
-    return h + "</div></div>";
+    return h + "</div></div>" + SHB(["sing", "CONDIVIDI LA SINGOLA"]);
   }
   // formazione del marcatore (17/12/2026, chiesto dall'utente): prima del controllo di un'ora prima "non ancora ufficiale", poi TITOLARE ✓ / IN PANCHINA / NON CONVOCATO
   function fmTag(l) {
@@ -491,6 +550,7 @@ footer b{color:#fff}
     const o = outcome(m.legs, scHit);
     if (o === true) h += '<div class="out ok"><span>✓ BOLLETTA MARCATORI VINTA</span></div>';
     else if (o === false) h += '<div class="out no"><span>✗ BOLLETTA MARCATORI PERSA</span></div>';
+    h += SHB(["marc", "CONDIVIDI I MARCATORI"]);
     h += '<div class="note">La percentuale è la nostra stima che il giocatore segni. Le quote dei marcatori cambiano molto da un sito all\'altro: guardale sul tuo. Non convocato o mai entrato = di solito la giocata viene annullata.' + (m.lock ? "" : " Si aggiorna con le formazioni ufficiali, circa un'ora prima della partita.") + "</div>";
     return h;
   }
@@ -506,7 +566,7 @@ footer b{color:#fff}
     h += tab === "bol" ? viewBol(d.bol) : tab === "sing" ? viewSing(d.sing) : viewMarc(d.marc);
     h += record(tab);
     $("#main").innerHTML = h;
-    const sb = $("#share"); if (sb) sb.onclick = shareBol;
+    const sb = $("#share"); if (sb) sb.onclick = () => shareImg(sb.dataset.k);
   }
 
   async function poll() {
