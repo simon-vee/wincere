@@ -477,7 +477,7 @@ footer b{color:#fff}
         ? '<div class="club">' + crest(l.side === "h" ? l.hl : l.al, l.side === "h" ? l.home : l.away, "sm") + "<span>gioca nel <b>" + esc(l.side === "h" ? l.home : l.away) + "</b></span></div>" +
           '<div class="vsl">contro ' + esc(tc(l.side === "h" ? l.away : l.home)) + (l.side === "h" ? " · in casa" : " · fuori casa") + " · " + esc(l.time) + "</div>"
         : '<div class="row1" style="justify-content:flex-start;flex-wrap:wrap;gap:4px 6px"><span>' + esc(l.time) + "</span>" + crest(l.hl, l.home, "sm") + "<span>" + esc(tc(l.home)) + " -</span>" + crest(l.al, l.away, "sm") + "<span>" + esc(tc(l.away)) + "</span></div>") +
-      '<div class="tag">' + (x3 ? "PER LA VERSIONE DA 3 · " : "") + (l.top ? "TOP" : "SCELTA DEL GIORNO") + '</div></div><div class="q" style="font-size:30px">' + l.est + "%</div></div>" +
+      (x3 ? '<div class="tag">PER LA VERSIONE DA 3</div>' : "") + '</div><div class="q" style="font-size:30px">' + l.est + "%</div></div>" +
       bar(l.est, false, "segna") +
       '<div class="row1"><span>' + flags(l) + esc(l.comp) + '</span><span class="st ' + s.c + '">' + (s.live ? '<i class="dot"></i>' : "") + esc(s.t) + "</span></div>" +
       (l.phs === "wiki" && l.phc ? '<div class="cred">Foto: <a href="' + esc(l.phc) + '" target="_blank" rel="noopener">Wikimedia Commons</a></div>' : "") + "</div>";
