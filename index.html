@@ -117,6 +117,15 @@ main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:
 .fl{display:inline-block;width:19px;height:13px;border-radius:2px;overflow:hidden;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
 .fl svg,.fl img{display:block;width:100%;height:100%;object-fit:cover}
 .fl+.fl{margin-left:-2px}
+.share{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--lime);color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;letter-spacing:.05em;cursor:pointer}
+.share:disabled{opacity:.6;cursor:default}
+.share svg{width:22px;height:22px}
+.wk{display:flex;flex-direction:column;gap:2px}
+.wk div{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6px;align-items:center;font-size:13px;color:var(--mut2);padding:7px 2px;border-top:1px solid var(--line)}
+.wk div:first-child{border-top:0;font-size:10px;color:var(--mut);letter-spacing:.08em;font-weight:700;padding-top:0}
+.wk div span:not(:first-child){text-align:right}
+.wk b{color:#fff;font-weight:700}
+.wk .pos{color:var(--lime);font-weight:700}.wk .neg{color:#ffb4a8;font-weight:700}
 footer{position:relative;padding:14px 20px 22px;font-size:12px;color:var(--mut);text-align:center;line-height:1.6}
 footer b{color:#fff}
 @media (prefers-reduced-motion:reduce){.dot,.flash{animation:none}}
@@ -328,7 +337,27 @@ footer b{color:#fff}
     return h + '<div class="rec"><div class="nums"><div>GIOCATE<b>' + g + "</b></div><div>VINTE<b>" + w + " · " + Math.round(100 * w / g) + "%</b></div>" +
       (key === "marc" ? "<div>QUOTE<b>—</b></div>" : '<div>UTILE CON 1 €<b class="' + (u >= 0 ? "pos" : "neg") + '">' + (u >= 0 ? "+" : "") + n2(u) + "</b></div>") + "</div>" +
       '<div class="dots">' + last.map((x) => '<span class="' + x.c + '" title="' + esc(shortDay(x.d)) + '">' + x.t + "</span>").join("") + "</div>" +
-      '<div class="dl">ultime ' + last.length + " giornate · la più recente a destra</div></div>";
+      '<div class="dl">ultime ' + last.length + " giornate · la più recente a destra</div></div>" + weeks(key);
+  }
+  // STORICO DELLA SETTIMANA (17/12/2026, chiesto dall'utente): settimane lunedì-domenica, la più recente in alto
+  const monday = (d) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+  const ddmm = (d) => d.slice(8, 10) + "/" + d.slice(5, 7);
+  function weeks(key) {
+    const W = {};
+    for (const d of days) {
+      const s = D.days[d][key];
+      if (D.days[d].esempio || !s || !s.legs || s.hit == null) continue;
+      const k = monday(d), w = W[k] || (W[k] = { g: 0, v: 0, u: 0 });
+      w.g++; if (s.hit) w.v++; if (key !== "marc") w.u += s.hit ? (s.qv || s.qt) - 1 : -1;
+    }
+    const ks = Object.keys(W).sort().reverse().slice(0, 6);
+    if (!ks.length) return "";
+    const now = monday(todayIso());
+    const end = (k) => { const x = new Date(k + "T12:00:00"); x.setDate(x.getDate() + 6); return x.toISOString().slice(0, 10); };
+    return '<div class="rech">SETTIMANA PER SETTIMANA</div><div class="rec"><div class="wk"><div><span>SETTIMANA</span><span>GIOCATE</span><span>VINTE</span><span>' + (key === "marc" ? "" : "UTILE 1 €") + "</span></div>" +
+      ks.map((k) => { const w = W[k]; return "<div><span><b>" + (k === now ? "Questa" : ddmm(k) + "-" + ddmm(end(k))) + "</b></span><span>" + w.g + "</span><span>" + w.v + "</span><span" +
+        (key === "marc" ? ">" : ' class="' + (w.u >= 0 ? "pos" : "neg") + '">' + (w.u >= 0 ? "+" : "") + n2(w.u)) + "</span></div>"; }).join("") +
+      '</div><div class="dl">lunedì-domenica · utile con 1 € a giocata</div></div>';
   }
 
   function viewBol(s) {
@@ -338,8 +367,78 @@ footer b{color:#fff}
     const o = outcome(s.legs, legHit);
     if (o === true) h += '<div class="out ok"><span>✓ BOLLETTA VINTA</span><span>10 € → ' + n2(10 * (s.qv || s.qt)) + " €</span></div>";
     else if (o === false) h += '<div class="out no"><span>✗ BOLLETTA PERSA</span></div>';
+    h += '<button class="share" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>CONDIVIDI LA BOLLETTA</button>';
     h += '<div class="note">Quote e probabilità del bookmaker viste al momento della scelta: le tue possono essere un po\' diverse. Partita rinviata = non conta.</div>';
     return h;
+  }
+
+  // CONDIVIDI LA BOLLETTA (17/12/2026, chiesto dall'utente): immagine 1080 px da mandare su WhatsApp
+  const loadImg = (u) => new Promise((ok) => { if (!u) return ok(null); const i = new Image(); i.crossOrigin = "anonymous"; i.referrerPolicy = "no-referrer"; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = u; setTimeout(() => ok(null), 6000); });
+  function rr(x, c, X, Y, w, h, r, fill) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); x.fillStyle = fill; x.fill(); }
+  function shield(x, X, Y, sz, name) {
+    const k = sz / 24; x.save(); x.translate(X, Y); x.scale(k, k);
+    x.beginPath(); x.moveTo(12, 1.5); x.lineTo(22, 5); x.lineTo(22, 13.2); x.bezierCurveTo(22, 19.5, 17.7, 23.8, 12, 26.5); x.bezierCurveTo(6.3, 23.8, 2, 19.5, 2, 13.2); x.lineTo(2, 5); x.closePath();
+    x.fillStyle = "#0e3a28"; x.fill(); x.lineWidth = 1.4; x.strokeStyle = "#d9f45a"; x.stroke();
+    x.fillStyle = "#d9f45a"; x.font = '800 13px "Barlow Condensed", sans-serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(plain(name).charAt(0), 12, 15); x.restore();
+  }
+  const fit = (x, t, max) => { let s = t; while (x.measureText(s).width > max && s.length > 3) s = s.slice(0, -2); return s === t ? t : s.trim() + "…"; };
+  async function shareBol() {
+    const btn = $("#share"), d = D.days[cur], s = d.bol;
+    if (!s || !s.legs) return;
+    btn.disabled = true;
+    try {
+      try { await Promise.all(['800 40px "Barlow Condensed"', '700 40px "Barlow Condensed"', '600 30px Barlow', '500 30px Barlow'].map((f) => document.fonts.load(f))); } catch (e) { /* font di riserva */ }
+      const imgs = await Promise.all(s.legs.flatMap((l) => [loadImg(l.hl), loadImg(l.al)]));
+      const W = 1080, LH = 300, H = 330 + s.legs.length * (LH + 24) + 300;
+      const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const x = cv.getContext("2d");
+      x.fillStyle = "#0e3a28"; x.fillRect(0, 0, W, H);
+      x.strokeStyle = "#1c5039"; x.lineWidth = 4; x.beginPath(); x.arc(W / 2, 330, 300, 0, 7); x.stroke();
+      x.beginPath(); x.moveTo(0, 630); x.lineTo(W, 630); x.stroke();
+      x.textBaseline = "alphabetic"; x.textAlign = "left";
+      x.font = '800 96px "Barlow Condensed", sans-serif'; x.fillStyle = "#fff"; x.fillText("WINCERE", 60, 140);
+      const ww = x.measureText("WINCERE").width; x.fillStyle = "#d9f45a"; x.fillText(".", 60 + ww, 140);
+      x.textAlign = "right"; x.font = '700 44px "Barlow Condensed", sans-serif'; x.fillStyle = "#fff"; x.fillText(shortDay(cur).toUpperCase(), W - 60, 136);
+      x.textAlign = "left"; x.font = '700 40px "Barlow Condensed", sans-serif'; x.fillStyle = "#d9f45a"; x.fillText("BOLLETTA CONSIGLIATA", 60, 230);
+      x.font = '500 30px Barlow, sans-serif'; x.fillStyle = "#b5cdbf"; x.fillText(s.legs.length + " partite · probabilità " + s.p + "%", 60, 278);
+      let y = 330;
+      s.legs.forEach((l, i) => {
+        rr(x, null, 60, y, W - 120, LH, 28, "#fff");
+        x.font = '600 28px Barlow, sans-serif'; x.fillStyle = "#4b6157"; x.textAlign = "left"; x.fillText(l.time + " · " + l.comp, 100, y + 52);
+        const h = legHit(l);
+        if (h === true || h === false || l.rinv) {
+          x.textAlign = "right"; x.font = '800 32px "Barlow Condensed", sans-serif'; x.fillStyle = l.rinv ? "#4b6157" : h ? "#17663a" : "#b42318";
+          x.fillText(l.rinv ? "RINVIATA" : (h ? "✓ PRESA " : "✗ PERSA ") + (l.res || ""), W - 100, y + 52);
+        }
+        [[l.home, imgs[2 * i]], [l.away, imgs[2 * i + 1]]].forEach(([nm, im], k) => {
+          const yy = y + 80 + k * 64;
+          if (im) { try { x.drawImage(im, 100, yy, 50, 50); } catch (e) { shield(x, 100, yy, 50, nm); } } else shield(x, 100, yy - 4, 50, nm);
+          x.textAlign = "left"; x.font = '800 46px "Barlow Condensed", sans-serif'; x.fillStyle = "#0b2017"; x.fillText(fit(x, nm, W - 430), 168, yy + 42);
+        });
+        const py = y + 250;
+        x.font = '800 34px "Barlow Condensed", sans-serif'; const pw = x.measureText(l.m).width + 30;
+        rr(x, null, 100, py - 36, pw, 48, 10, "#0e3a28"); x.fillStyle = "#d9f45a"; x.textAlign = "left"; x.fillText(l.m, 115, py);
+        x.font = '500 28px Barlow, sans-serif'; x.fillStyle = "#0b2017"; x.fillText(fit(x, what(l), W - 420 - pw), 100 + pw + 18, py - 4);
+        x.textAlign = "right"; x.font = '800 64px "Barlow Condensed", sans-serif'; x.fillText(n2(l.q), W - 100, py + 4);
+        y += LH + 24;
+      });
+      rr(x, null, 60, y, W - 120, 150, 28, "#0a2c1e");
+      x.textAlign = "left"; x.font = '700 36px "Barlow Condensed", sans-serif'; x.fillStyle = "#d9f45a"; x.fillText("QUOTA TOTALE", 100, y + 66);
+      x.font = '500 28px Barlow, sans-serif'; x.fillStyle = "#b5cdbf"; x.fillText("10 € ne pagano " + n2(10 * s.qt), 100, y + 110);
+      x.font = '800 104px "Barlow Condensed", sans-serif'; const qw = x.measureText(n2(s.qt)).width + 44;
+      rr(x, null, W - 100 - qw, y + 22, qw, 108, 16, "#000"); x.fillStyle = "#d9f45a"; x.textAlign = "right"; x.fillText(n2(s.qt), W - 122, y + 112);
+      y += 210;
+      x.textAlign = "center"; x.font = '700 32px "Barlow Condensed", sans-serif'; x.fillStyle = "#fff"; x.fillText("simon-vee.github.io/wincere", W / 2, y);
+      x.font = '500 24px Barlow, sans-serif'; x.fillStyle = "#9fbcad"; x.fillText("Vietato ai minori di 18 anni · gioca solo quello che puoi permetterti di perdere", W / 2, y + 44);
+      const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
+      const name = "wincere-bolletta-" + cur + ".png", file = new File([blob], name, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: "WINCERE · la bolletta del giorno", text: "La bolletta di WINCERE: " + location.origin + location.pathname + "#bolletta" }); } catch (e) { /* annullato */ }
+      } else {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }
+    } finally { btn.disabled = false; }
   }
   function viewSing(s) {
     if (!s || s.none) return none(s, "La singola di oggi arriva in mattinata.");
@@ -391,6 +490,7 @@ footer b{color:#fff}
     h += tab === "bol" ? viewBol(d.bol) : tab === "sing" ? viewSing(d.sing) : viewMarc(d.marc);
     h += record(tab);
     $("#main").innerHTML = h;
+    const sb = $("#share"); if (sb) sb.onclick = shareBol;
   }
 
   async function poll() {
