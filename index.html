@@ -164,6 +164,7 @@ footer b{color:#fff}
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const n2 = (x) => Number(x).toFixed(2).replace(".", ",");
+  const EUR = 10;   // COME STANNO ANDANDO: utile con 10 € a giocata (18/12/2026, chiesto dall'utente; prima 1 €)
   const plain = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
   const tc = (s) => String(s || "").toLowerCase().replace(/(^|[\s\-'./(])([a-zà-ÿ])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b[B-DF-HJ-NP-TV-Zb-df-hj-np-tv-z]{2,4}\b/g, (w) => w.toUpperCase());
   const GG = ["DOM", "LUN", "MAR", "MER", "GIO", "VEN", "SAB"];
@@ -336,7 +337,7 @@ footer b{color:#fff}
       const s = D.days[d][key];
       if (!s || !s.legs) { if (d < todayIso()) seq.push({ d, c: "n", t: "–" }); continue; }
       if (s.hit == null) continue;
-      g++; if (s.hit) w++; if (key !== "marc") u += s.hit ? (s.qv || s.qt) - 1 : -1;
+      g++; if (s.hit) w++; if (key !== "marc") u += (s.hit ? (s.qv || s.qt) - 1 : -1) * EUR;
       seq.push({ d, c: s.hit ? "w" : "l", t: s.hit ? "✓" : "✗" });
     }
     const lab = { bol: "LE BOLLETTE", sing: "LE SINGOLE", marc: "LE BOLLETTE MARCATORI" }[key];
@@ -344,7 +345,7 @@ footer b{color:#fff}
     if (!g) return h + '<div class="note">I primi risultati arrivano dopo le prime giornate.</div>';
     const last = seq.slice(-10);
     return h + '<div class="rec"><div class="nums"><div>GIOCATE<b>' + g + "</b></div><div>VINTE<b>" + w + " · " + Math.round(100 * w / g) + "%</b></div>" +
-      (key === "marc" ? "<div>QUOTE<b>—</b></div>" : '<div>UTILE CON 1 €<b class="' + (u >= 0 ? "pos" : "neg") + '">' + (u >= 0 ? "+" : "") + n2(u) + "</b></div>") + "</div>" +
+      (key === "marc" ? "<div>QUOTE<b>—</b></div>" : '<div>UTILE CON 10 €<b class="' + (u >= 0 ? "pos" : "neg") + '">' + (u >= 0 ? "+" : "") + n2(u) + "</b></div>") + "</div>" +
       '<div class="dots">' + last.map((x) => '<span class="' + x.c + '" title="' + esc(shortDay(x.d)) + '">' + x.t + "</span>").join("") + "</div>" +
       '<div class="dl">ultime ' + last.length + " giornate · la più recente a destra</div></div>" + weeks(key);
   }
@@ -357,16 +358,16 @@ footer b{color:#fff}
       const s = D.days[d][key];
       if (D.days[d].esempio || !s || !s.legs || s.hit == null) continue;
       const k = monday(d), w = W[k] || (W[k] = { g: 0, v: 0, u: 0 });
-      w.g++; if (s.hit) w.v++; if (key !== "marc") w.u += s.hit ? (s.qv || s.qt) - 1 : -1;
+      w.g++; if (s.hit) w.v++; if (key !== "marc") w.u += (s.hit ? (s.qv || s.qt) - 1 : -1) * EUR;
     }
     const ks = Object.keys(W).sort().reverse().slice(0, 6);
     if (!ks.length) return "";
     const now = monday(todayIso());
     const end = (k) => { const x = new Date(k + "T12:00:00"); x.setDate(x.getDate() + 6); return x.toISOString().slice(0, 10); };
-    return '<div class="rech">SETTIMANA PER SETTIMANA</div><div class="rec"><div class="wk"><div><span>SETTIMANA</span><span>GIOCATE</span><span>VINTE</span><span>' + (key === "marc" ? "" : "UTILE 1 €") + "</span></div>" +
+    return '<div class="rech">SETTIMANA PER SETTIMANA</div><div class="rec"><div class="wk"><div><span>SETTIMANA</span><span>GIOCATE</span><span>VINTE</span><span>' + (key === "marc" ? "" : "UTILE 10 €") + "</span></div>" +
       ks.map((k) => { const w = W[k]; return "<div><span><b>" + (k === now ? "Questa" : ddmm(k) + "-" + ddmm(end(k))) + "</b></span><span>" + w.g + "</span><span>" + w.v + "</span><span" +
         (key === "marc" ? ">" : ' class="' + (w.u >= 0 ? "pos" : "neg") + '">' + (w.u >= 0 ? "+" : "") + n2(w.u)) + "</span></div>"; }).join("") +
-      '</div><div class="dl">lunedì-domenica · utile con 1 € a giocata</div></div>';
+      '</div><div class="dl">lunedì-domenica · utile con 10 € a giocata</div></div>';
   }
 
   function viewBol(s) {
@@ -396,7 +397,7 @@ footer b{color:#fff}
   function fmTxt(l) {
     if (l.out === "nc" || l.off === "non convocato") return ["NON CONVOCATO", "#4b6157", "#e5ece8"];
     if (l.off === "titolare") return ["TITOLARE ✓", "#17663a", "#e3f6e9"];
-    if (l.off === "panchina") return ["IN PANCHINA", "#9a4b00", "#fdebd3"];
+    if (l.off === "panchina") return [l.hit == null && !l.out && !l.rinv ? "IN PANCHINA · PUÒ ENTRARE" : "IN PANCHINA", "#9a4b00", "#fdebd3"];
     if (l.hit != null || l.rinv || l.out || Date.now() >= kickoff(l)) return null;
     return ["FORMAZIONE NON ANCORA UFFICIALE", "#4b6157", "#e5ece8"];
   }
@@ -526,7 +527,7 @@ footer b{color:#fff}
   function fmTag(l) {
     if (l.out === "nc" || l.off === "non convocato") return '<span class="fm nc">NON CONVOCATO</span>';
     if (l.off === "titolare") return '<span class="fm ok">TITOLARE ✓</span>';
-    if (l.off === "panchina") return '<span class="fm bench">IN PANCHINA</span>';
+    if (l.off === "panchina") return '<span class="fm bench">IN PANCHINA' + (l.hit == null && !l.out && !l.rinv ? " · PUÒ ENTRARE" : "") + "</span>";   // PUÒ ENTRARE dal 18/12/2026
     if (l.hit != null || l.rinv || l.out || Date.now() >= kickoff(l)) return "";
     return '<span class="fm wait">FORMAZIONE NON ANCORA UFFICIALE</span>';
   }
