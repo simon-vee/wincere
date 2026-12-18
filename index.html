@@ -131,6 +131,10 @@ main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:
 .wk div span:not(:first-child){text-align:right}
 .wk b{color:#fff;font-weight:700}
 .wk .pos{color:var(--lime);font-weight:700}.wk .neg{color:#ffb4a8;font-weight:700}
+.ieri{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.22);font-size:12px;letter-spacing:.06em;font-weight:700;color:var(--mut)}
+.ieri b{color:#fff;letter-spacing:.1em}
+.ieri button{all:unset;cursor:pointer;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff}
+.ieri button.ok{background:rgba(190,242,100,.18);color:var(--lime)}.ieri button.no{background:rgba(255,120,100,.16);color:#ffb4a8}
 footer{position:relative;padding:14px 20px 22px;font-size:12px;color:var(--mut);text-align:center;line-height:1.6}
 footer b{color:#fff}
 @media (prefers-reduced-motion:reduce){.dot,.flash{animation:none}}
@@ -555,6 +559,20 @@ footer b{color:#fff}
     return h;
   }
 
+  // riga IERI (18/12/2026, chiesta dall'utente): com'è andato il giorno prima, senza usare le frecce
+  function ieri() {
+    const i = days.indexOf(cur);
+    if (cur !== todayIso() || i <= 0) return "";
+    const y = days[i - 1], d = D.days[y];
+    if (!d || d.esempio) return "";
+    const it = (k, lab) => {
+      const x = d[k];
+      const v = !x || !x.legs || !x.legs.length ? ["", "niente"] : x.hit === true ? ["ok", "✓"] : x.hit === false ? ["no", "✗"] : ["", "in attesa"];
+      return '<button class="' + v[0] + '" data-y="' + y + '" data-k="' + k + '">' + lab + " " + v[1] + "</button>";
+    };
+    return '<div class="ieri"><b>IERI ' + y.slice(8, 10) + "/" + y.slice(5, 7) + "</b>" + it("sing", "SINGOLA") + it("bol", "BOLLETTA") + it("marc", "MARCATORI") + "</div>";
+  }
+
   function render() {
     if (!D) return;
     const d = D.days[cur] || {};
@@ -563,10 +581,12 @@ footer b{color:#fff}
     $("#prev").disabled = i <= 0; $("#next").disabled = i < 0 || i >= days.length - 1;
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
     let h = d.esempio ? '<div class="ex">Giorno di esempio: scelte fatte dopo l\'inizio delle partite, per mostrare la pagina. Non conta nei risultati.</div>' : "";
+    h += ieri();
     h += tab === "bol" ? viewBol(d.bol) : tab === "sing" ? viewSing(d.sing) : viewMarc(d.marc);
     h += record(tab);
     $("#main").innerHTML = h;
     const sb = $("#share"); if (sb) sb.onclick = () => shareImg(sb.dataset.k);
+    document.querySelectorAll(".ieri button").forEach((b) => { b.onclick = () => { cur = b.dataset.y; tab = b.dataset.k; render(); poll(); }; });
   }
 
   async function poll() {
