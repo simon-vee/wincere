@@ -106,6 +106,8 @@ main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:
 .none{background:var(--g2);border-radius:16px;padding:22px 18px;color:var(--mut2);text-align:center}
 .rec{background:var(--g2);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.nums.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wk.m3 div{grid-template-columns:1.5fr 1fr 1fr}
 .nums div{font-size:11px;color:var(--mut);letter-spacing:.06em;font-weight:600}
 .nums b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;color:#fff;letter-spacing:0}
 .nums b.pos{color:var(--lime)}.nums b.neg{color:#ffb4a8}
@@ -344,8 +346,8 @@ footer b{color:#fff}
     let h = '<div class="rech">COME STANNO ANDANDO ' + lab + "</div>";
     if (!g) return h + '<div class="note">I primi risultati arrivano dopo le prime giornate.</div>';
     const last = seq.slice(-10);
-    return h + '<div class="rec"><div class="nums"><div>GIOCATE<b>' + g + "</b></div><div>VINTE<b>" + w + " · " + Math.round(100 * w / g) + "%</b></div>" +
-      (key === "marc" ? "<div>QUOTE<b>—</b></div>" : '<div>UTILE CON 10 €<b class="' + (u >= 0 ? "pos" : "neg") + '">' + (u >= 0 ? "+" : "") + n2(u) + "</b></div>") + "</div>" +
+    return h + '<div class="rec"><div class="nums' + (key === "marc" ? " two" : "") + '"><div>GIOCATE<b>' + g + "</b></div><div>VINTE<b>" + w + " · " + Math.round(100 * w / g) + "%</b></div>" +
+      (key === "marc" ? "" : '<div>UTILE CON 10 €<b class="' + (u >= 0 ? "pos" : "neg") + '">' + (u >= 0 ? "+" : "") + n2(u) + "</b></div>") + "</div>" +
       '<div class="dots">' + last.map((x) => '<span class="' + x.c + '" title="' + esc(shortDay(x.d)) + '">' + x.t + "</span>").join("") + "</div>" +
       '<div class="dl">ultime ' + last.length + " giornate · la più recente a destra</div></div>" + weeks(key);
   }
@@ -364,10 +366,10 @@ footer b{color:#fff}
     if (!ks.length) return "";
     const now = monday(todayIso());
     const end = (k) => { const x = new Date(k + "T12:00:00"); x.setDate(x.getDate() + 6); return x.toISOString().slice(0, 10); };
-    return '<div class="rech">SETTIMANA PER SETTIMANA</div><div class="rec"><div class="wk"><div><span>SETTIMANA</span><span>GIOCATE</span><span>VINTE</span><span>' + (key === "marc" ? "" : "UTILE 10 €") + "</span></div>" +
-      ks.map((k) => { const w = W[k]; return "<div><span><b>" + (k === now ? "Questa" : ddmm(k) + "-" + ddmm(end(k))) + "</b></span><span>" + w.g + "</span><span>" + w.v + "</span><span" +
-        (key === "marc" ? ">" : ' class="' + (w.u >= 0 ? "pos" : "neg") + '">' + (w.u >= 0 ? "+" : "") + n2(w.u)) + "</span></div>"; }).join("") +
-      '</div><div class="dl">lunedì-domenica · utile con 10 € a giocata</div></div>';
+    return '<div class="rech">SETTIMANA PER SETTIMANA</div><div class="rec"><div class="wk' + (key === "marc" ? " m3" : "") + '"><div><span>SETTIMANA</span><span>GIOCATE</span><span>VINTE</span>' + (key === "marc" ? "" : "<span>UTILE 10 €</span>") + "</div>" +
+      ks.map((k) => { const w = W[k]; return "<div><span><b>" + (k === now ? "Questa" : ddmm(k) + "-" + ddmm(end(k))) + "</b></span><span>" + w.g + "</span><span>" + w.v + "</span>" +
+        (key === "marc" ? "" : '<span class="' + (w.u >= 0 ? "pos" : "neg") + '">' + (w.u >= 0 ? "+" : "") + n2(w.u) + "</span>") + "</div>"; }).join("") +
+      '</div><div class="dl">lunedì-domenica' + (key === "marc" ? "" : " · utile con 10 € a giocata") + "</div></div>";
   }
 
   function viewBol(s) {
