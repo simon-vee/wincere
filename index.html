@@ -53,7 +53,7 @@ main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:
 .sum .t{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;color:var(--lime);letter-spacing:.06em}
 .sum .s{font-size:13px;color:var(--mut2);margin-top:2px}
 .board{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:50px;line-height:1;background:#000;color:var(--lime);border-radius:10px;padding:4px 12px;letter-spacing:.04em}
-.card{background:#fff;color:var(--ink);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .row1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink2);font-weight:600}
 .big{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;line-height:1.05}
 .mt{display:flex;align-items:center;gap:10px}
@@ -74,20 +74,20 @@ main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:
 .crest.lg{width:44px;height:44px;font-size:18px}
 .crest.sm{width:18px;height:18px;font-size:10px;vertical-align:-4px}
 .pb{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink2);font-weight:600}
-.bar{flex:1;height:7px;border-radius:4px;background:#e5ece8;overflow:hidden}
+.bar{flex:1;height:7px;border-radius:4px;background:var(--cl);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:4px;background:var(--g)}
 .bar.d{background:var(--line)}.bar.d i{background:var(--lime)}
 .pb.d{color:var(--mut2)}
 .out{border-radius:14px;padding:12px 16px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:19px;letter-spacing:.03em;display:flex;justify-content:space-between}
 .out.ok{background:var(--okb);color:var(--ok)}.out.no{background:var(--nob);color:var(--no)}
-.sing{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden}
+.sing{background:var(--card);color:var(--ink);border-radius:20px;overflow:hidden}
 .sing .hd{background:var(--lime);padding:12px 18px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px;letter-spacing:.05em;display:flex;justify-content:space-between}
 .sing .bd{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .vs{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;line-height:1.05}
 .vs .tm{flex:1;display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
 .vs .tm.r{align-items:flex-end;text-align:right}
 .sc{font-size:36px;background:var(--ink);color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap}
-.sep{border-top:2px solid #e5ece8;padding-top:12px}
+.sep{border-top:2px solid var(--cl);padding-top:12px}
 .pl{display:flex;align-items:center;gap:14px}
 .num{width:46px;height:54px;flex:none;border-radius:8px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px}
 .card.x3{background:#dfe9e3}
@@ -139,6 +139,84 @@ main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:
 .ieri button.ok{background:rgba(190,242,100,.18);color:var(--lime)}.ieri button.no{background:rgba(255,120,100,.16);color:#ffb4a8}
 footer{position:relative;padding:14px 20px 22px;font-size:12px;color:var(--mut);text-align:center;line-height:1.6}
 footer b{color:#fff}
+/* GRAFICA NUOVA (19/12/2026, le 8 proposte scelte dall'utente) */
+:root{--card:#fff;--cl:#e5ece8;--soft:#f2f6f4;--x3:#dfe9e3}
+.card.x3{background:var(--x3)}
+header .nt{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--g2);color:#fff;font:700 13px Barlow,sans-serif;letter-spacing:.06em;cursor:pointer}
+header .nt svg{width:16px;height:16px}
+header .nt .sw{width:32px;height:18px;border-radius:9px;background:var(--line);position:relative}
+header .nt .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+header .nt[aria-pressed="true"] .sw{background:var(--lime)}header .nt[aria-pressed="true"] .sw::after{left:16px;background:#06120c}
+.strip{position:relative;display:flex;gap:8px;overflow-x:auto;padding:6px 20px 4px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:60px;min-height:74px;border:0;border-radius:12px;background:var(--g2);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font:inherit;padding:6px 0}
+.strip button small{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut)}
+.strip button b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;line-height:1}
+.strip button i{font-style:normal;display:flex;gap:5px;font-size:13px;font-weight:800;line-height:1}
+.strip .y{color:#4ade80}.strip .n{color:#ff8a80}.strip .p,.strip .z{color:var(--mut)}
+.strip button.ex{opacity:.6}
+.strip button.on{background:var(--lime);color:var(--ink)}
+.strip button.on small{color:var(--ink)}.strip button.on .y{color:#17663a}.strip button.on .n{color:#b42318}.strip button.on .p,.strip button.on .z{color:#4b6157}
+.sl{position:relative;padding:2px 20px 8px;font-size:11px;color:var(--mut);letter-spacing:.03em}
+.gl{display:flex;flex-direction:column;gap:5px;border-top:2px solid var(--cl);padding-top:9px;font-size:14px}
+.gl div{display:flex;align-items:center;gap:8px}
+.gl b.m{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:17px;min-width:44px}
+.gl svg{width:15px;height:15px;flex:none}
+.gl .x{color:var(--ink2);font-size:13px}
+.tb{position:relative;height:34px}
+.tb .tk{position:absolute;left:0;right:0;top:14px;height:6px;border-radius:3px;background:var(--cl);overflow:hidden}
+.tb .tk i{display:block;height:100%;background:var(--g)}
+.tb .ht{position:absolute;left:50%;top:10px;width:2px;height:14px;margin-left:-1px;background:var(--ink2)}
+.tb .gd{position:absolute;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--card);box-sizing:border-box}
+.tb .gd.h{top:1px;background:var(--g)}.tb .gd.a{top:21px;background:var(--red)}
+.tb .gd.me{width:14px;height:14px;margin-left:-7px;background:var(--lime);box-shadow:0 0 0 2px var(--ink);z-index:1}
+.tb .nw{position:absolute;top:11px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);box-sizing:border-box}
+.tb.big{height:62px}.tb.big .tk{top:27px;height:8px}.tb.big .ht{top:23px;height:16px}
+.tb.big .gd.h{top:14px}.tb.big .gd.a{top:36px}.tb.big .nw{top:24px;width:14px;height:14px;margin-left:-7px}
+.tb .lb{position:absolute;transform:translateX(-50%);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:12px;line-height:14px;white-space:nowrap}
+.tb .lb.h{top:0}.tb .lb.a{top:48px;color:var(--no)}
+.tbl{font-size:11px;color:var(--ink2)}
+.more{align-self:flex-start;min-height:40px;padding:0 12px;border-radius:10px;border:2px solid var(--cl);background:transparent;color:inherit;font:800 14px "Barlow Condensed",sans-serif;letter-spacing:.05em;cursor:pointer}
+.more[aria-expanded="true"]{border-color:var(--g)}
+.inf{display:flex;flex-direction:column;gap:10px}
+.inf .sec{border-top:2px solid var(--cl);padding-top:9px;display:flex;flex-direction:column;gap:6px}
+.inf .lab{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--ink2)}
+.inf .fr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.inf .mini{font-size:11px;color:var(--ink2)}
+.inf .sum2{font-size:12px;font-weight:700;color:var(--ok)}
+.vnp{display:flex;gap:4px;flex:none}.vnp span{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:800 13px "Barlow Condensed",sans-serif}
+.vnp .V{background:#17663a}.vnp .N{background:#6b7b74}.vnp .P{background:#b42318}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.25}
+.tiles.t3 div{text-align:center;padding:8px 4px}
+.tiles b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;line-height:1;display:block}
+.tiles small{display:block;font-size:11px;color:var(--ink2);margin-top:2px}
+.hrow{display:flex;gap:8px;font-size:13px}.hrow span:first-child{color:var(--ink2);width:80px;flex:none}.hrow span:nth-child(2){flex:1;min-width:0}
+.l5{display:flex;gap:5px}.l5 div{flex:1;min-width:0;background:var(--soft);border-radius:10px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.l5 div.g{background:var(--okb)}.l5 svg{width:18px;height:18px}.l5 .gg{display:flex;align-items:center;gap:2px;min-height:18px;font-weight:800;font-size:12px}
+.l5 b{font-size:11px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l5 small{font-size:10px;color:var(--ink2);line-height:1.15}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kv b{text-align:right}
+.gol{display:inline-block;background:var(--lime);color:#0b2017;font:800 18px "Barlow Condensed",sans-serif;border-radius:6px;padding:0 9px;letter-spacing:.04em;margin-left:6px;vertical-align:2px}
+.card.golc{box-shadow:0 0 0 4px var(--lime)}
+.ch{display:flex;flex-direction:column;gap:8px}
+.ch svg{display:block;width:100%;height:auto}
+.ch circle{cursor:pointer}
+.rng{display:flex;gap:6px}.rng button{flex:1;min-height:38px;border:0;border-radius:8px;background:var(--line);color:#fff;font:700 13px Barlow,sans-serif;letter-spacing:.04em;cursor:pointer}.rng button.on{background:var(--lime);color:#0b2017}
+.share.sw2{margin-top:8px}
+/* TEMA NOTTE (19/12/2026): solo con il pulsante, la pagina si apre sempre col tema giorno */
+html.night{--g:#06120c;--g2:#0d1f16;--line:#1d3b2c;--card:#10261b;--cl:#1d3b2c;--soft:#163024;--x3:#0b1c13;--ink2:#a9c6b6;--okb:#0f3a22;--nob:#3a1512;--ok:#4ade80;--no:#ff8a80;--live:#ffb37a}
+html.night .card,html.night .sing{color:#f1f7f3;box-shadow:0 0 0 1px #1d3b2c}
+html.night .bar i,html.night .tb .tk i{background:var(--lime)}
+html.night .tb .gd.h{background:#f1f7f3}
+html.night .tb .gd.me{box-shadow:0 0 0 2px #fff;background:#0b2017}
+html.night .st.cd{color:var(--lime)}
+html.night .crest.ph{background:#1d3b2c;color:#a9c6b6}
+html.night .nb{box-shadow:0 0 0 2px #10261b}
+html.night .face{box-shadow:0 0 0 3px #1d3b2c}
+html.night .sc{background:#000}
+html.night .club{color:#f1f7f3}
+html.night .fm.bench{background:#3a2a10;color:#ffc46b}
+html.night .more[aria-expanded="true"]{border-color:var(--lime)}
 @media (prefers-reduced-motion:reduce){.dot,.flash{animation:none}}
 </style>
 </head>
@@ -147,8 +225,10 @@ footer b{color:#fff}
   <div class="pitch1" aria-hidden="true"></div><div class="pitch2" aria-hidden="true"></div>
   <header>
     <h1>WINCERE<span>.</span></h1>
-    <div class="day"><button id="prev" aria-label="Giorno prima">‹</button><b id="day">…</b><button id="next" aria-label="Giorno dopo">›</button></div>
+    <button class="nt" id="night" type="button" aria-pressed="false" aria-label="Tema notte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#d9f45a"/></svg>NOTTE<span class="sw"></span></button>
   </header>
+  <div class="strip" id="strip" role="group" aria-label="Giorni"></div>
+  <div class="sl">sotto ogni giorno: singola · bolletta · marcatori (✓ vinta, ✗ persa, • in attesa, – niente)</div>
   <nav>
     <button data-t="sing" class="on">SINGOLA</button><button data-t="bol">BOLLETTA</button><button data-t="marc">MARCATORI</button>
   </nav>
@@ -268,7 +348,88 @@ footer b{color:#fff}
   const bar = (p, dark, lab) => '<div class="pb' + (dark ? " d" : "") + '"><span>' + (lab || "probabilità") + '</span><div class="bar' + (dark ? " d" : "") + '"><i style="width:' + Math.max(2, Math.min(100, p)) + '%"></i></div><span>' + String(p).replace(".", ",") + "%</span></div>";
 
   let D = null, days = [], cur = null, tab = ({ "#bolletta": "bol", "#marcatori": "marc" })[location.hash] || "sing";   // la home è la singola (16/12/2026)
-  const LIVE = {}, FLASH = {};
+  const LIVE = {}, FLASH = {}, FLASHP = {}, OPEN = new Set();
+  let RNG = 30, scrolled = null;   // grafico: ultimi 30 giorni; striscia: giorno già portato in vista
+  const BALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="currentColor"/></svg>';
+  const mnum = (m) => { const x = String(m || "").match(/\d+/); return x ? Math.min(90, +x[0]) : 0; };
+  const isMe = (l, x) => (l.aid && x.aid && String(x.aid) === String(l.aid)) || (plain(x.name) && plain(x.name) === plain(l.player));
+  const addDays = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+  // gol della partita: dal live se c'è, se no quelli salvati a partita finita (oggi.py, campo gl)
+  function evOf(l) {
+    const L = LIVE[l.gid];
+    if (L && !L.pre && L.ev) return { ev: L.ev, now: L.fin ? 90 : L.min, fin: L.fin };
+    if (l.gl && l.res) return { ev: l.gl, now: 90, fin: true };
+    return null;
+  }
+  // CRONACA DEI GOL (19/12/2026): chi ha segnato e a che minuto
+  function chron(l) {
+    const E = evOf(l);
+    if (!E || !E.ev.length) return "";
+    return '<div class="gl">' + E.ev.map((g) => '<div><b class="m">' + esc(g.m) + "</b>" + BALL + "<span><b>" + esc(g.n || "gol") + "</b>" + (g.s ? " · " + esc(tc(g.s === "h" ? l.home : l.away)) : "") +
+      (g.p ? ' <span class="x">(rigore)</span>' : "") + (g.o ? ' <span class="x">(autogol)</span>' : "") + "</span></div>").join("") + "</div>";
+  }
+  // BARRA DEL TEMPO (19/12/2026): dal 1' al 90', tacca dell'intervallo, gol di casa sopra e dell'ospite sotto
+  function tbar(l, big, me) {
+    const E = evOf(l);
+    if (!E) return "";
+    const p = (m) => (100 * mnum(m) / 90).toFixed(1) + "%", now = (100 * Math.max(0, E.now) / 90).toFixed(1) + "%";
+    let h = '<div class="tb' + (big ? " big" : "") + '" aria-hidden="true"><div class="tk"><i style="width:' + now + '"></i></div><span class="ht"></span>';
+    for (const g of E.ev) {
+      const sd = g.s === "a" ? "a" : "h";
+      h += '<span class="gd ' + sd + (me && !g.o && isMe(l, { aid: g.a, name: g.n }) ? " me" : "") + '" style="left:' + p(g.m) + '"></span>';
+      if (big) h += '<span class="lb ' + sd + '" style="left:' + p(g.m) + '">' + esc(g.m) + "</span>";
+    }
+    if (!E.fin) h += '<span class="nw" style="left:' + now + '"></span>';
+    h += "</div>";
+    if (big) h += '<div class="tbl">sopra i gol ' + esc(tc(l.home)) + ", sotto quelli " + esc(tc(l.away)) + " · la tacca è l'intervallo" + (E.fin ? "" : " · il pallino lime è adesso") + "</div>";
+    return h;
+  }
+  const more = (k, lab) => '<button class="more" type="button" data-open="' + esc(k) + '" aria-expanded="' + OPEN.has(k) + '">' + lab + (OPEN.has(k) ? " ▴" : " ▾") + "</button>";
+  // SCHEDA DELLA PARTITA (19/12/2026): forma, classifica, precedenti e riposo (oggi.py, campo nw)
+  function matchInfo(l) {
+    const n = l.nw || {}, H = tc(l.home), A = tc(l.away), VV = { V: "vinta", N: "pari", P: "persa" };
+    const dots = (f) => '<span class="vnp">' + f.map((x) => '<span class="' + esc(x[0]) + '" title="' + esc(x[5] + " · " + (VV[x[0]] || "") + " " + x[1] + "-" + x[2] + " con " + tc(x[3]) + (x[4] === "C" ? " in casa" : " fuori")) + '">' + esc(x[0]) + "</span>").join("") + "</span>";
+    let h = '<div class="inf">';
+    if (n.fh || n.fa) h += '<div class="sec"><span class="lab">FORMA · ULTIME 5</span>' + [[H, n.fh], [A, n.fa]].filter((x) => x[1]).map(([t, f]) => '<div class="fr"><span>' + esc(t) + "</span>" + dots(f) + "</div>").join("") +
+      '<span class="mini">dalla più vecchia alla più recente · V vinta, N pari, P persa</span></div>';
+    if (n.th || n.ta) h += '<div class="sec"><span class="lab">CLASSIFICA</span><div class="tiles">' + [[H, n.th], [A, n.ta]].filter((x) => x[1]).map(([t, x]) =>
+      "<div><b>" + esc(x[0]) + "°</b>" + esc(t) + " · " + esc(x[1]) + " pt" + (x[2] ? "<small>" + esc(x[2]) + "</small>" : "") + "</div>").join("") + "</div></div>";
+    if (n.hh && n.hh.length) {
+      let w = 0, d = 0, ps = 0, ok = true;
+      for (const x of n.hh) {
+        const sc = String(x[3] || "").split("-").map(Number);
+        if (sc.length !== 2 || sc.some(isNaN)) { ok = false; continue; }
+        const hg = plain(x[1]) === plain(l.home) ? sc[0] : plain(x[2]) === plain(l.home) ? sc[1] : null, ag = hg === sc[0] ? sc[1] : sc[0];
+        if (hg == null) { ok = false; continue; }
+        if (hg > ag) w++; else if (hg < ag) ps++; else d++;
+      }
+      h += '<div class="sec"><span class="lab">PRECEDENTI</span>' + n.hh.map((x) => '<div class="hrow"><span>' + esc(x[0]) + "</span><span>" + esc(tc(x[1]) + " – " + tc(x[2])) + "</span><b>" + esc(x[3]) + "</b></div>").join("") +
+        (ok ? '<span class="sum2">' + esc(H) + " nelle ultime " + n.hh.length + ": " + w + (w === 1 ? " vinta, " : " vinte, ") + d + " pari, " + ps + (ps === 1 ? " persa" : " perse") + "</span>" : "") + "</div>";
+    }
+    if (n.rh || n.ra) h += '<div class="sec"><span class="lab">RIPOSO · GIORNI DALL\'ULTIMA PARTITA</span>' + [[H, n.rh], [A, n.ra]].filter((x) => x[1]).map(([t, r]) =>
+      '<div class="kv"><span>' + esc(t) + "</span><b>" + esc(r[0]) + (r[0] === 1 ? " giorno" : " giorni") + (r[1] ? ' <span class="mini">(' + esc(r[1]) + ")</span>" : "") + "</b></div>").join("") + "</div>";
+    if (h === '<div class="inf">') h += '<div class="mini">Per questa partita non ci sono altri dati.</div>';
+    return h + "</div>";
+  }
+  // SCHEDA DEL MARCATORE (19/12/2026): i numeri del controllo dei marcatori (oggi.py, campo pi)
+  function plInfo(l) {
+    const p = l.pi || {}, team = l.side === "a" ? l.away : l.home;
+    let h = '<div class="inf"><div class="tiles t3">' + (p.g != null && p.n ? "<div><b>" + p.g + "</b>gol in " + p.n + " partite</div>" : "") +
+      (p.g && p.min ? "<div><b>" + Math.round(p.min / p.g) + "'</b>un gol ogni</div>" : "") + "<div><b>" + l.est + "%</b>stima che segni</div></div>";
+    if (p.last && p.last.length) h += '<div class="sec"><span class="lab">ULTIME ' + p.last.length + ' PARTITE</span><div class="l5">' + p.last.map((x) => {
+      const [d, o, m, g, c] = x;
+      return '<div class="' + (g > 0 ? "g" : "") + '" title="' + esc(d + " · " + tc(o) + " · " + (c || "")) + '"><span class="gg">' + (g > 0 ? BALL + (g > 1 ? "×" + g : "") : m ? "<small>0 gol</small>" : "<small>non ha giocato</small>") + "</span>" +
+        "<b>" + esc(tc(o)) + "</b><small>" + esc(d) + "</small></div>";
+    }).join("") + "</div></div>";
+    const RIG = { ok: "sì ✓", mid: "a volte", na: "non si sa ancora", no: "no" }, rows = [];
+    if (p.rig) rows.push(["Rigorista", RIG[p.rig] || "no"]);
+    if (p.g2 != null) rows.push(["Doppiette" + (p.from ? " dal " + String(p.from).slice(-4) : ""), p.g2]);
+    if (p.g3 != null) rows.push(["Triplette o più" + (p.from ? " dal " + String(p.from).slice(-4) : ""), p.g3]);
+    if (p.opp) rows.push(["Contro " + tc(p.opp), p.hn ? p.hg + " gol in " + p.hn + (p.hn === 1 ? " partita" : " partite") : "mai affrontata"]);
+    if (p.xg) rows.push(["Gol attesi " + tc(team) + " oggi", String(p.xg).replace(".", ",")]);
+    if (rows.length) h += '<div class="sec">' + rows.map((r) => '<div class="kv"><span>' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>").join("") + "</div>";
+    return h + "</div>";
+  }
   const flash = (l) => (FLASH[l.gid] && FLASH[l.gid] > Date.now() ? " flash" : "");
 
   function judge(m, h, a, hh, ha, fin, ht) {
@@ -311,13 +472,12 @@ footer b{color:#fff}
     if (l.out === "nc") return { c: "gr", t: "NON CONVOCATO · non conta" };
     if (l.out) return { c: "gr", t: "NON ENTRATO · non conta" };
     if (l.rinv) return { c: "gr", t: "RINVIATA · non conta" };
-    if (l.hit === true) return { c: "ok", t: "✓ HA SEGNATO" };
+    if (l.hit === true) { const m = (l.gl || []).filter((g) => !g.o && isMe(l, { aid: g.a, name: g.n })).map((g) => g.m); return { c: "ok", t: "✓ HA SEGNATO" + (m.length ? " " + m.join(", ") : "") }; }
     if (l.hit === false) return { c: "no", t: "✗ NON HA SEGNATO" };
     const L = LIVE[l.gid];
     if (!L || L.pre) return { c: "cd", t: countdown(l) };
-    const me = plain(l.player);
-    const g = L.goals.find((x) => (l.aid && String(x.aid) === String(l.aid)) || (me && plain(x.name) === me));
-    if (g) return { c: "ok", t: "✓ HA SEGNATO " + g.min };
+    const mine = L.goals.filter((x) => isMe(l, x));
+    if (mine.length) return { c: "ok", t: "✓ HA SEGNATO " + mine.map((x) => x.min).join(", ") };
     return L.fin ? { c: "no", t: "✗ NON HA SEGNATO" } : { c: "lv", live: true, t: "LIVE " + L.h + "-" + L.a + " · " + L.clock + " · non ancora" };
   }
   const scHit = (l) => { const s = scorer(l); return s.c === "ok" ? true : s.c === "no" ? false : (l.out || l.rinv) ? null : undefined; };
@@ -326,8 +486,9 @@ footer b{color:#fff}
   function legCard(l) {
     return '<div class="card' + flash(l) + '"><div class="row1"><span>' + esc(l.time) + " · " + flags(l) + esc(l.comp) + "</span>" + legState(l) + "</div>" +
       '<div class="teams"><div class="big mt">' + crest(l.hl, l.home) + "<span>" + esc(l.home) + '</span></div><div class="big mt">' + crest(l.al, l.away) + "<span>" + esc(l.away) + "</span></div></div>" +
+      tbar(l, false) + chron(l) +
       '<div class="row3"><div class="what"><span class="pk">' + esc(l.m) + "</span>" + esc(what(l)) + '</div><div class="q">' + n2(l.q) + "</div></div>" +
-      bar(l.fp) + "</div>";
+      bar(l.fp) + (l.nw && Object.keys(l.nw).length ? more("b:" + l.fid, "SCHEDA DELLA PARTITA") + (OPEN.has("b:" + l.fid) ? matchInfo(l) : "") : "") + "</div>";
   }
   const none = (s, def) => '<div class="none">' + esc(s ? s.none : def) + "</div>";
 
@@ -349,7 +510,7 @@ footer b{color:#fff}
     return h + '<div class="rec"><div class="nums' + (key === "marc" ? " two" : "") + '"><div>GIOCATE<b>' + g + "</b></div><div>VINTE<b>" + w + " · " + Math.round(100 * w / g) + "%</b></div>" +
       (key === "marc" ? "" : '<div>UTILE CON 10 €<b class="' + (u >= 0 ? "pos" : "neg") + '">' + (u >= 0 ? "+" : "") + n2(u) + "</b></div>") + "</div>" +
       '<div class="dots">' + last.map((x) => '<span class="' + x.c + '" title="' + esc(shortDay(x.d)) + '">' + x.t + "</span>").join("") + "</div>" +
-      '<div class="dl">ultime ' + last.length + " giornate · la più recente a destra</div></div>" + weeks(key);
+      '<div class="dl">ultime ' + last.length + " giornate · la più recente a destra</div>" + (key === "marc" ? "" : chart(key)) + "</div>" + weeks(key);
   }
   // STORICO DELLA SETTIMANA (17/12/2026, chiesto dall'utente): settimane lunedì-domenica, la più recente in alto
   const monday = (d) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
@@ -369,7 +530,113 @@ footer b{color:#fff}
     return '<div class="rech">SETTIMANA PER SETTIMANA</div><div class="rec"><div class="wk' + (key === "marc" ? " m3" : "") + '"><div><span>SETTIMANA</span><span>GIOCATE</span><span>VINTE</span>' + (key === "marc" ? "" : "<span>UTILE 10 €</span>") + "</div>" +
       ks.map((k) => { const w = W[k]; return "<div><span><b>" + (k === now ? "Questa" : ddmm(k) + "-" + ddmm(end(k))) + "</b></span><span>" + w.g + "</span><span>" + w.v + "</span>" +
         (key === "marc" ? "" : '<span class="' + (w.u >= 0 ? "pos" : "neg") + '">' + (w.u >= 0 ? "+" : "") + n2(w.u) + "</span>") + "</div>"; }).join("") +
-      '</div><div class="dl">lunedì-domenica' + (key === "marc" ? "" : " · utile con 10 € a giocata") + "</div></div>";
+      '</div><div class="dl">lunedì-domenica' + (key === "marc" ? "" : " · utile con 10 € a giocata") + "</div></div>" +
+      (wkPick() ? '<button class="share sw2" id="sharew" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>CONDIVIDI LA SETTIMANA</button>' : "");
+  }
+  // GRAFICO DEL GUADAGNO (19/12/2026): utile con 10 € a giocata, giorno per giorno (7 / 30 giorni / tutto)
+  function chart(key) {
+    const from = RNG ? addDays(todayIso(), -RNG) : "", pts = [];
+    let u = 0;
+    for (const d of days) {
+      const s = D.days[d][key];
+      if (d < from || D.days[d].esempio || !s || !s.legs || s.hit == null) continue;
+      u += (s.hit ? (s.qv || s.qt) - 1 : -1) * EUR; pts.push({ d, u });
+    }
+    const rng = '<div class="rng">' + [[7, "7 GIORNI"], [30, "30 GIORNI"], [0, "TUTTO"]].map(([v, t]) => '<button type="button" data-rng="' + v + '" class="' + (RNG === v ? "on" : "") + '">' + t + "</button>").join("") + "</div>";
+    if (!pts.length) return '<div class="ch"><div class="rech" style="margin-top:4px">ANDAMENTO DELL\'UTILE</div><div class="dl">Nessuna giocata finita in questo periodo.</div>' + rng + "</div>";
+    const W = 320, H = 150, L0 = 10, R0 = 62, T0 = 14, B0 = 24, n = pts.length;
+    const vs = pts.map((p) => p.u).concat(0); let lo = Math.min(...vs), hi = Math.max(...vs);
+    if (hi - lo < 1) { hi += 1; lo -= 1; }
+    const X = (i) => L0 + (W - L0 - R0) * i / n, Y = (v) => T0 + (H - T0 - B0) * (hi - v) / (hi - lo);
+    const P = [[X(0), Y(0)]].concat(pts.map((p, i) => [X(i + 1), Y(p.u)]));
+    const last = pts[n - 1], sg = (v) => (v >= 0 ? "+" : "−") + n2(Math.abs(v));
+    let g = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Utile con 10 euro a giocata: ' + sg(last.u) + " euro, " + n + ' giocate">' +
+      '<line x1="' + L0 + '" y1="' + Y(0).toFixed(1) + '" x2="' + (W - R0 + 4) + '" y2="' + Y(0).toFixed(1) + '" style="stroke:var(--mut)" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      '<polyline points="' + P.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + '" fill="none" stroke="#d9f45a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    pts.forEach((p, i) => { g += '<circle data-go="' + p.d + '" cx="' + X(i + 1).toFixed(1) + '" cy="' + Y(p.u).toFixed(1) + '" r="' + (i === n - 1 ? 6 : 4.5) + '" fill="' + (i === n - 1 ? "#d9f45a" : "#0a2c1e") + '" stroke="#d9f45a" stroke-width="2.5"><title>' + esc(shortDay(p.d) + ": " + sg(p.u) + " €") + "</title></circle>"; });
+    g += '<text x="' + (X(n) + 10).toFixed(1) + '" y="' + (Y(last.u) + 5).toFixed(1) + '" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="17" style="fill:' + (last.u >= 0 ? "var(--lime)" : "#ffb4a8") + '">' + sg(last.u) + "</text>";
+    g += '<text x="' + L0 + '" y="' + (H - 6) + '" font-family="Barlow, sans-serif" font-size="11" style="fill:var(--mut)">' + "inizio" + "</text>" +
+      '<text x="' + X(n).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="end" font-family="Barlow, sans-serif" font-size="11" style="fill:var(--mut)">' + esc(ddmm(last.d)) + "</text></svg>";
+    return '<div class="ch"><div class="rech" style="margin-top:4px">ANDAMENTO DELL\'UTILE · CON 10 € A GIOCATA</div>' + g + rng + '<div class="dl">tocca un punto per aprire quel giorno</div></div>';
+  }
+  // LA SETTIMANA DA CONDIVIDERE (19/12/2026): il lunedì la settimana appena finita, gli altri giorni quella in corso
+  function wkStats(mon) {
+    const end = addDays(mon, 6), o = { mon, end, sing: { g: 0, w: 0, u: 0 }, bol: { g: 0, w: 0, u: 0 }, marc: { g: 0, w: 0 }, sc: [] };
+    for (const d of days) {
+      if (d < mon || d > end || D.days[d].esempio) continue;
+      for (const k of ["sing", "bol", "marc"]) {
+        const s = D.days[d][k];
+        if (!s || !s.legs || s.hit == null) continue;
+        o[k].g++; if (s.hit) o[k].w++; if (k !== "marc") o[k].u += (s.hit ? (s.qv || s.qt) - 1 : -1) * EUR;
+      }
+      const m = D.days[d].marc;
+      if (m && m.legs) m.legs.concat(m.extra ? [m.extra] : []).forEach((l) => { if (l.hit === true) o.sc.push(tc(l.player)); });
+    }
+    o.n = o.sing.g + o.bol.g + o.marc.g;
+    return o;
+  }
+  function wkPick() {
+    if (!D) return null;
+    const t = todayIso(), mon = monday(t), a = new Date(t + "T12:00:00").getDay() === 1 ? wkStats(addDays(mon, -7)) : wkStats(mon);
+    if (a.n) return a;
+    const b = wkStats(addDays(mon, -7));
+    return b.n ? b : null;
+  }
+  async function shareWeek() {
+    const btn = $("#sharew"), w = wkPick();
+    if (!w || !btn) return;
+    btn.disabled = true;
+    try {
+      try { await Promise.all(['800 40px "Barlow Condensed"', '700 40px "Barlow Condensed"', '600 30px Barlow', '500 30px Barlow'].map((f) => document.fonts.load(f))); } catch (e) { /* font di riserva */ }
+      const S = 1080, cv = document.createElement("canvas"); cv.width = S; cv.height = S;
+      const x = cv.getContext("2d");
+      x.fillStyle = "#0e3a28"; x.fillRect(0, 0, S, S);
+      x.strokeStyle = "#1c5039"; x.lineWidth = 4; x.beginPath(); x.arc(S / 2, 640, 330, 0, 7); x.stroke();
+      x.textBaseline = "alphabetic"; x.textAlign = "left";
+      x.font = '800 104px "Barlow Condensed", sans-serif'; x.fillStyle = "#fff"; x.fillText("WINCERE", 64, 150);
+      const ww = x.measureText("WINCERE").width; x.fillStyle = "#d9f45a"; x.fillText(".", 64 + ww, 150);
+      rr(x, null, S - 64 - 330, 58, 330, 112, 16, "#d9f45a");
+      x.fillStyle = "#0b2017"; x.textAlign = "center"; x.font = '800 40px "Barlow Condensed", sans-serif'; x.fillText("LA SETTIMANA", S - 64 - 165, 104);
+      x.font = '800 44px "Barlow Condensed", sans-serif'; x.fillText(ddmm(w.mon) + " – " + ddmm(w.end), S - 64 - 165, 152);
+      const sg = (v) => (v >= 0 ? "+" : "−") + n2(Math.abs(v)) + " €";
+      let y = 230;
+      [["SINGOLA", w.sing], ["BOLLETTA", w.bol], ["MARCATORI", w.marc]].forEach(([t, o]) => {
+        rr(x, null, 64, y, S - 128, 150, 24, "#0a2c1e");
+        x.textAlign = "left"; x.fillStyle = "#fff"; x.font = '800 56px "Barlow Condensed", sans-serif'; x.fillText(t, 104, y + 94);
+        x.textAlign = "right";
+        if (!o.g) { x.fillStyle = "#9fbcad"; x.font = '600 34px Barlow, sans-serif'; x.fillText("nessuna finita", S - 104, y + 92); }
+        else if (t === "MARCATORI") { x.fillStyle = "#fff"; x.font = '800 72px "Barlow Condensed", sans-serif'; x.fillText(o.w + " su " + o.g, S - 104, y + 100); }
+        else {
+          x.fillStyle = o.u >= 0 ? "#d9f45a" : "#ffb4a8"; x.font = '800 52px "Barlow Condensed", sans-serif'; x.fillText(sg(o.u), S - 104, y + 98);
+          const uw = x.measureText(sg(o.u)).width; x.fillStyle = "#fff"; x.font = '800 72px "Barlow Condensed", sans-serif'; x.fillText(o.w + " su " + o.g, S - 104 - uw - 36, y + 100);
+        }
+        y += 172;
+      });
+      x.textAlign = "left"; x.font = '600 32px Barlow, sans-serif'; x.fillStyle = "#b5cdbf";
+      x.fillText(fit(x, w.sc.length ? "Hanno segnato: " + w.sc.join(", ") : "Utile con 10 € a giocata", S - 128), 64, y + 40);
+      if (w.sc.length) x.fillText("Utile con 10 € a giocata", 64, y + 88);
+      x.textAlign = "center"; x.font = '700 34px "Barlow Condensed", sans-serif'; x.fillStyle = "#fff"; x.fillText("simon-vee.github.io/wincere", S / 2, S - 92);
+      x.font = '500 24px Barlow, sans-serif'; x.fillStyle = "#9fbcad"; x.fillText("Vietato ai minori di 18 anni · gioca solo quello che puoi permetterti di perdere", S / 2, S - 50);
+      let blob = null;
+      try { blob = await new Promise((ok) => cv.toBlob(ok, "image/png")); } catch (e) { blob = null; }
+      if (!blob) return;
+      const name = "wincere-settimana-" + w.mon + ".png", file = new File([blob], name, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: "WINCERE · la settimana", text: "La settimana di WINCERE: " + location.origin + location.pathname }); } catch (e) { /* annullato */ }
+      } else {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }
+    } finally { btn.disabled = false; }
+  }
+  // STRISCIA DEI GIORNI (19/12/2026): al posto delle frecce
+  function strip() {
+    const t = todayIso(), mk = (x) => (!x || !x.legs || !x.legs.length ? ["z", "–"] : x.hit === true ? ["y", "✓"] : x.hit === false ? ["n", "✗"] : ["p", "•"]);
+    return days.map((d) => {
+      const x = D.days[d], on = d === cur;
+      return '<button type="button" data-day="' + d + '" class="' + (on ? "on" : "") + (x.esempio ? " ex" : "") + '" aria-pressed="' + on + '" aria-label="' + esc(shortDay(d)) + '"><small>' + (d === t ? "OGGI" : GG[new Date(d + "T12:00:00").getDay()]) + "</small><b>" + d.slice(8, 10) + "</b><i>" +
+        ["sing", "bol", "marc"].map((k) => { const m = mk(x[k]); return '<span class="' + m[0] + '">' + m[1] + "</span>"; }).join("") + "</i></button>";
+    }).join("");
   }
 
   function viewBol(s) {
@@ -519,8 +786,9 @@ footer b{color:#fff}
     let h = '<div class="sing' + flash(l) + '"><div class="hd"><span>LA SINGOLA DEL GIORNO</span><span>' + esc(l.time) + '</span></div><div class="bd">' +
       '<div class="row1"><span>' + flags(l) + esc(l.comp) + "</span>" + legState(l) + "</div>" +
       '<div class="vs"><span class="tm">' + crest(l.hl, l.home, "lg") + "<span>" + esc(l.home) + '</span></span><span class="sc">' + esc(sc) + '</span><span class="tm r">' + crest(l.al, l.away, "lg") + "<span>" + esc(l.away) + "</span></span></div>" +
+      tbar(l, true) + chron(l) +
       '<div class="row3 sep"><div><span class="pk" style="font-size:18px">' + esc(l.m) + '</span><div class="what" style="margin-top:6px">' + esc(what(l)) + '</div></div><div class="q" style="font-size:48px;line-height:1">' + n2(l.q) + "</div></div>" +
-      bar(s.p);
+      bar(s.p) + (l.nw && Object.keys(l.nw).length ? more("s:" + l.fid, "SCHEDA DELLA PARTITA") + (OPEN.has("s:" + l.fid) ? matchInfo(l) : "") : "");
     if (o === true) h += '<div class="out ok"><span>✓ SINGOLA VINTA</span><span>10 € → ' + n2(10 * l.q) + " €</span></div>";
     else if (o === false) h += '<div class="out no"><span>✗ SINGOLA PERSA</span></div>';
     return h + "</div></div>" + SHB(["sing", "CONDIVIDI LA SINGOLA"]);
@@ -537,15 +805,17 @@ footer b{color:#fff}
     const s = scorer(l);
     const ini = plain(l.player).split(" ").filter(Boolean).map((w) => w.charAt(0)).slice(0, 2).join("");
     const face = l.ph ? '<img class="face" src="' + esc(l.ph) + '" alt="' + esc(tc(l.player)) + '" loading="lazy" referrerpolicy="no-referrer">' : '<span class="face ini">' + esc(ini) + "</span>";
-    return '<div class="card' + (x3 ? " x3" : "") + flash(l) + '"><div class="pl"><div class="who">' + face + '<span class="nb">' + n + '</span></div><div style="flex:1;min-width:0">' +
-      '<div class="big" style="font-size:22px">' + esc(l.player) + "</div>" + fmTag(l) +
+    const gol = FLASHP[l.iid] > Date.now();   // GOL! (19/12/2026): la scheda si illumina quando segna lui
+    return '<div class="card' + (x3 ? " x3" : "") + (gol ? " golc flash" : "") + '"><div class="pl"><div class="who">' + face + '<span class="nb">' + n + '</span></div><div style="flex:1;min-width:0">' +
+      '<div class="big" style="font-size:22px">' + esc(l.player) + (gol ? '<span class="gol">GOL!</span>' : "") + "</div>" + fmTag(l) +
       (l.side === "h" || l.side === "a"
         ? '<div class="club">' + crest(l.side === "h" ? l.hl : l.al, l.side === "h" ? l.home : l.away, "sm") + "<span>gioca nel <b>" + esc(l.side === "h" ? l.home : l.away) + "</b></span></div>" +
           '<div class="vsl">contro ' + esc(tc(l.side === "h" ? l.away : l.home)) + (l.side === "h" ? " · in casa" : " · fuori casa") + " · " + esc(l.time) + "</div>"
         : '<div class="row1" style="justify-content:flex-start;flex-wrap:wrap;gap:4px 6px"><span>' + esc(l.time) + "</span>" + crest(l.hl, l.home, "sm") + "<span>" + esc(tc(l.home)) + " -</span>" + crest(l.al, l.away, "sm") + "<span>" + esc(tc(l.away)) + "</span></div>") +
       (x3 ? '<div class="tag">PER LA VERSIONE DA 3</div>' : "") + '</div><div class="q" style="font-size:30px">' + l.est + "%</div></div>" +
-      bar(l.est, false, "segna") +
+      bar(l.est, false, "segna") + tbar(l, false, true) +
       '<div class="row1"><span>' + flags(l) + esc(l.comp) + '</span><span class="st ' + s.c + '">' + (s.live ? '<i class="dot"></i>' : "") + esc(s.t) + "</span></div>" +
+      (l.pi && Object.keys(l.pi).length ? more("m:" + l.iid, "SCHEDA DEL MARCATORE") + (OPEN.has("m:" + l.iid) ? plInfo(l) : "") : "") +
       (l.phs === "wiki" && l.phc ? '<div class="cred">Foto: <a href="' + esc(l.phc) + '" target="_blank" rel="noopener">Wikimedia Commons</a></div>' : "") + "</div>";
   }
   function viewMarc(m) {
@@ -579,9 +849,8 @@ footer b{color:#fff}
   function render() {
     if (!D) return;
     const d = D.days[cur] || {};
-    $("#day").textContent = cur === todayIso() ? "OGGI " + cur.slice(8, 10) + "/" + cur.slice(5, 7) : shortDay(cur);
-    const i = days.indexOf(cur);
-    $("#prev").disabled = i <= 0; $("#next").disabled = i < 0 || i >= days.length - 1;
+    $("#strip").innerHTML = strip();
+    if (scrolled !== cur) { scrolled = cur; const b = $("#strip .on"); if (b && b.scrollIntoView) b.scrollIntoView({ inline: "center", block: "nearest" }); }
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
     let h = d.esempio ? '<div class="ex">Giorno di esempio: scelte fatte dopo l\'inizio delle partite, per mostrare la pagina. Non conta nei risultati.</div>' : "";
     h += ieri();
@@ -607,22 +876,37 @@ footer b{color:#fff}
         c.competitors.forEach((x) => { sc[x.homeAway] = x; });
         if (/POSTPONED|CANCELED|ABANDONED|SUSPENDED/.test(st.name)) { LIVE[g] = { pre: true }; continue; }
         const ls = (x) => (x.linescores && x.linescores[0] ? parseInt(x.linescores[0].displayValue ?? x.linescores[0].value, 10) : null);
-        const goals = (j.keyEvents || []).filter((k) => k.scoringPlay && !/own/i.test((k.type && (k.type.type || k.type.text)) || "") && !/own goal/i.test(k.text || ""))
-          .map((k) => { const a = (k.participants && k.participants[0] && k.participants[0].athlete) || {}; return { aid: a.id, name: a.displayName, min: (k.clock && k.clock.displayValue) || "" }; });
+        const tid = {}; c.competitors.forEach((x) => { tid[String(x.team && x.team.id)] = x.homeAway === "home" ? "h" : "a"; });
+        const ev = (j.keyEvents || []).filter((k) => k.scoringPlay).map((k) => {
+          const a = (k.participants && k.participants[0] && k.participants[0].athlete) || {}, t = String((k.type && (k.type.type || k.type.text)) || "").toLowerCase();
+          return { m: (k.clock && k.clock.displayValue) || "", s: tid[String(k.team && k.team.id)] || "", n: a.displayName || "", a: a.id ? String(a.id) : "", p: /penalty/.test(t) ? 1 : 0, o: /own/.test(t) || /own goal/i.test(k.text || "") ? 1 : 0 };
+        });
+        const goals = ev.filter((g) => !g.o).map((g) => ({ aid: g.a, name: g.n, min: g.m }));
         const per = c.status.period || 0, post = st.state === "post", h = parseInt(sc.home.score || 0, 10), a = parseInt(sc.away.score || 0, 10);
         const old = LIVE[g];
         if (old && !old.pre && (old.h !== h || old.a !== a)) FLASH[g] = Date.now() + 3000;   // gol: la scheda si illumina
+        if (old && !old.pre) legs.forEach((l) => { if (l.iid && l.gid === g) { const f = (G) => (G || []).filter((x) => isMe(l, x)).length; if (f(goals) > f(old.goals)) FLASHP[l.iid] = Date.now() + 45e3; } });   // GOL! del marcatore
         LIVE[g] = { pre: st.state === "pre", fin: st.completed === true || post, ht: per >= 2 || st.name === "STATUS_HALFTIME" || post,
           clock: st.name === "STATUS_HALFTIME" ? "intervallo" : (c.status.displayClock || st.shortDetail || ""), h, a,
-          hh: per >= 2 || post ? ls(sc.home) : (per === 1 ? h : null), ha: per >= 2 || post ? ls(sc.away) : (per === 1 ? a : null), goals };
+          hh: per >= 2 || post ? ls(sc.home) : (per === 1 ? h : null), ha: per >= 2 || post ? ls(sc.away) : (per === 1 ? a : null), goals, ev,
+          min: post ? 90 : st.name === "STATUS_HALFTIME" ? 45 : Math.min(90, parseInt(c.status.displayClock, 10) || (per >= 2 ? 46 : 0)) };
       } catch (e) { /* riprova al prossimo giro */ }
     }
     if (need.length) render();
   }
 
   document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => { tab = b.dataset.t; history.replaceState(null, "", tab === "sing" ? location.pathname + location.search : (tab === "bol" ? "#bolletta" : "#marcatori")); render(); }; });
-  $("#prev").onclick = () => { const i = days.indexOf(cur); if (i > 0) { cur = days[i - 1]; render(); poll(); } };
-  $("#next").onclick = () => { const i = days.indexOf(cur); if (i < days.length - 1) { cur = days[i + 1]; render(); poll(); } };
+  $("#strip").addEventListener("click", (e) => { const b = e.target.closest("[data-day]"); if (b) { cur = b.dataset.day; render(); poll(); } });
+  $("#main").addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]");
+    if (o) { const k = o.dataset.open; if (OPEN.has(k)) OPEN.delete(k); else OPEN.add(k); render(); const b = document.querySelector('[data-open="' + k.replace(/"/g, "") + '"]'); if (b) b.focus({ preventScroll: true }); return; }
+    const r = e.target.closest("[data-rng]");
+    if (r) { RNG = +r.dataset.rng; render(); return; }
+    const g = e.target.closest("[data-go]");
+    if (g) { cur = g.getAttribute("data-go"); render(); poll(); window.scrollTo({ top: 0 }); return; }
+    if (e.target.closest("#sharew")) shareWeek();
+  });
+  $("#night").onclick = () => { const on = document.documentElement.classList.toggle("night"); $("#night").setAttribute("aria-pressed", String(on)); };   // non viene ricordato: si apre sempre col tema giorno
 
   fetch("data.json?v=" + Date.now()).then((r) => r.json()).then((j) => {
     D = j; days = Object.keys(D.days).sort();
