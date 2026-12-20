@@ -157,7 +157,7 @@ header .nt[aria-pressed="true"] .sw{background:var(--lime)}header .nt[aria-press
 .strip button.ex{opacity:.6}
 .strip button.on{background:var(--lime);color:var(--ink)}
 .strip button.on small{color:var(--ink)}.strip button.on .y{color:#17663a}.strip button.on .n{color:#b42318}.strip button.on .p,.strip button.on .z{color:#4b6157}
-.sl{position:relative;padding:2px 20px 8px;font-size:11px;color:var(--mut);letter-spacing:.03em}
+.sl{position:relative;padding:2px 10px 8px;font-size:min(9.5px,2.4vw);color:var(--mut);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .gl{display:flex;flex-direction:column;gap:5px;border-top:2px solid var(--cl);padding-top:9px;font-size:14px}
 .gl div{display:flex;align-items:center;gap:8px}
 .gl b.m{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:17px;min-width:44px}
@@ -853,12 +853,11 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
     if (scrolled !== cur) { scrolled = cur; const b = $("#strip .on"); if (b && b.scrollIntoView) b.scrollIntoView({ inline: "center", block: "nearest" }); }
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
     let h = d.esempio ? '<div class="ex">Giorno di esempio: scelte fatte dopo l\'inizio delle partite, per mostrare la pagina. Non conta nei risultati.</div>' : "";
-    h += ieri();
+    // riga IERI tolta il 20/12/2026 (chiesto dall'utente): ieri si apre dalla striscia dei giorni
     h += tab === "bol" ? viewBol(d.bol) : tab === "sing" ? viewSing(d.sing) : viewMarc(d.marc);
     h += record(tab);
     $("#main").innerHTML = h;
     const sb = $("#share"); if (sb) sb.onclick = () => shareImg(sb.dataset.k);
-    document.querySelectorAll(".ieri button").forEach((b) => { b.onclick = () => { cur = b.dataset.y; tab = b.dataset.k; render(); poll(); }; });
   }
 
   async function poll() {
