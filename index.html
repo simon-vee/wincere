@@ -384,7 +384,6 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
     }
     if (!E.fin) h += '<span class="nw" style="left:' + now + '"></span>';
     h += "</div>";
-    if (big) h += '<div class="tbl">sopra i gol ' + esc(tc(l.home)) + ", sotto quelli " + esc(tc(l.away)) + " · la tacca è l'intervallo" + (E.fin ? "" : " · il pallino lime è adesso") + "</div>";
     return h;
   }
   const more = (k, lab) => '<button class="more" type="button" data-open="' + esc(k) + '" aria-expanded="' + OPEN.has(k) + '">' + lab + (OPEN.has(k) ? " ▴" : " ▾") + "</button>";
