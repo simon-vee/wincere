@@ -133,10 +133,51 @@ main{position:relative;flex:1;padding:18px 20px 8px;display:flex;flex-direction:
 .wk div span:not(:first-child){text-align:right}
 .wk b{color:#fff;font-weight:700}
 .wk .pos{color:var(--lime);font-weight:700}.wk .neg{color:#ffb4a8;font-weight:700}
+.mo .pos{color:var(--lime);font-weight:700}.mo .neg{color:#ffb4a8;font-weight:700}
 .ieri{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.22);font-size:12px;letter-spacing:.06em;font-weight:700;color:var(--mut)}
 .ieri b{color:#fff;letter-spacing:.1em}
 .ieri button{all:unset;cursor:pointer;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff}
 .ieri button.ok{background:rgba(190,242,100,.18);color:var(--lime)}.ieri button.no{background:rgba(255,120,100,.16);color:#ffb4a8}
+/* PERCHÉ QUESTA, DICEVAMO / È USCITO, COME FUNZIONA, IL MESE, AGGIUNGILA AL TELEFONO (26/12/2026, chiesti dall'utente) */
+.why{font-size:13px;line-height:1.45;color:var(--ink2)}
+.why b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;color:inherit;margin-right:5px}
+.card .why b,.sing .why b{color:var(--ok)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp div{display:flex;flex-direction:column;gap:2px;font-size:10px;letter-spacing:.08em;color:var(--mut);font-weight:700}
+.cmp b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:34px;line-height:1;color:#fff;letter-spacing:.02em}
+.cmp small{font-size:12px;color:var(--mut2);letter-spacing:0;font-weight:500}
+.cbx{display:flex;flex-direction:column;gap:6px}
+.cbx .l{display:grid;grid-template-columns:78px 1fr 40px;gap:8px;align-items:center;font-size:11px;color:var(--mut2)}
+.cbx .t{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.cbx .t i{display:block;height:100%;background:var(--mut)}
+.cbx .l.u .t i{background:var(--lime)}
+.cbx .l span:last-child{text-align:right;color:#fff;font-weight:700}
+.vd{font-size:13px;color:#fff}
+.mo{display:flex;flex-direction:column;gap:2px}
+.mo div{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;align-items:center;font-size:13px;color:var(--mut2);padding:7px 2px;border-top:1px solid var(--line)}
+.mo div:first-child{border-top:0}
+.mo div span:not(:first-child){text-align:right}
+.mo b{color:#fff;font-weight:700}
+header .hb{display:flex;align-items:center;gap:8px}
+header .hq{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--g2);color:var(--lime);font:800 20px "Barlow Condensed",sans-serif;cursor:pointer}
+.hlp{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.hlp[hidden]{display:none}
+.hlp .bx{background:var(--g);border:1px solid var(--line);border-radius:20px 20px 0 0;max-width:480px;width:100%;max-height:88vh;overflow:auto;padding:18px 20px calc(22px + env(safe-area-inset-bottom))}
+.hlp .hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hlp .hh b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;letter-spacing:.04em}
+.hlp .x{width:44px;height:44px;border:0;border-radius:22px;background:var(--g2);color:#fff;font-size:22px;cursor:pointer}
+.hlp h3{margin:14px 0 4px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:17px;color:var(--lime);letter-spacing:.06em}
+.hlp p{margin:0;font-size:14px;line-height:1.5;color:var(--mut2)}
+.hlp p b{color:#fff}
+.hlp .warn{margin-top:16px;background:var(--g2);border-radius:14px;padding:12px 14px}
+.a2h{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;width:calc(100% - 24px);max-width:456px;background:#fff;color:#0b2017;border-radius:16px;padding:12px 12px 12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.a2h[hidden]{display:none}
+.a2h img{width:44px;height:44px;border-radius:10px;flex:none}
+.a2h .tx{flex:1;font-size:13px;line-height:1.35}
+.a2h .tx b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:16px;letter-spacing:.04em}
+.a2h .ib{border:0;border-radius:10px;background:#0e3a28;color:#d9f45a;font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.05em;padding:10px 12px;cursor:pointer}
+.a2h .ib[hidden]{display:none}
+.a2h .x{width:36px;height:36px;border:0;border-radius:18px;background:#eef2ef;color:#0b2017;font-size:18px;cursor:pointer;flex:none}
 footer{position:relative;padding:14px 20px 22px;font-size:min(9.5px,2.4vw);color:var(--mut);text-align:center;line-height:1.7}
 footer b{color:#fff}
 footer b{display:block}
@@ -227,7 +268,8 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
   <div class="pitch1" aria-hidden="true"></div><div class="pitch2" aria-hidden="true"></div>
   <header>
     <h1>WINCERE<span>.</span></h1>
-    <button class="nt" id="night" type="button" aria-pressed="false" aria-label="Tema notte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#d9f45a"/></svg>NOTTE<span class="sw"></span></button>
+    <div class="hb"><button class="hq" id="helpb" type="button" aria-label="Come funziona">?</button>
+    <button class="nt" id="night" type="button" aria-pressed="false" aria-label="Tema notte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#d9f45a"/></svg>NOTTE<span class="sw"></span></button></div>
   </header>
   <div class="strip" id="strip" role="group" aria-label="Giorni"></div>
   <div class="sl">sotto ogni giorno: singola · bolletta · marcatori (✓ vinta, ✗ persa, • in attesa, – niente)</div>
@@ -243,6 +285,19 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
     <div id="upd" style="margin-top:6px"></div>
   </footer>
 </div>
+<!-- COME FUNZIONA (26/12/2026, chiesto dall'utente) -->
+<div class="hlp" id="help" hidden role="dialog" aria-modal="true" aria-label="Come funziona"><div class="bx">
+  <div class="hh"><b>COME FUNZIONA</b><button class="x" id="helpx" type="button" aria-label="Chiudi">×</button></div>
+  <h3>LA SINGOLA</h3><p>Ogni mattina guardiamo le giocate di tutte le partite del giorno e scegliamo <b>quella che il bookmaker dà più probabile</b> con quota almeno <b>1,30</b> e nessun controllo contrario. Una sola giocata.</p>
+  <h3>LA BOLLETTA</h3><p><b>2 o 3 partite</b>, solo 1X o X2, con quota totale tra circa <b>1,90 e 2,40</b>: la combinazione più probabile per il bookmaker, con partite diverse dalla singola. Se nessuna è abbastanza sicura, quel giorno <b>niente bolletta</b>.</p>
+  <h3>I MARCATORI</h3><p>I giocatori con più possibilità di segnare, <b>uno per partita</b>, dopo i nostri controlli: gol fatti, forma, rigori, avversaria, stanchezza. Al mattino guardiamo convocati e probabili formazioni, <b>un'ora prima la formazione ufficiale</b>: TITOLARE ✓, IN PANCHINA (può entrare), NON CONVOCATO (non conta). Con 2 marcatori la bolletta è vinta se segnano tutti e due; il terzo serve per la versione da 3.</p>
+  <h3>LA BARRA DELLA PROBABILITÀ</h3><p>Per singola e bolletta è la probabilità del bookmaker, per i marcatori la nostra stima. <b>74% vuol dire che su 100 giocate così ne escono circa 74</b>: anche le più probabili a volte si perdono.</p>
+  <h3>LE QUOTE E IL LIVE</h3><p>Le quote sono quelle viste al momento della scelta: le tue possono essere un po' diverse. Durante le partite risultato, minuto e gol si aggiornano da soli. Partita rinviata = non conta.</p>
+  <h3>LA STRISCIA DEI GIORNI</h3><p>Sotto ogni giorno: singola · bolletta · marcatori. <b>✓</b> vinta, <b>✗</b> persa, <b>•</b> in attesa, <b>–</b> niente. Tocca un giorno per rivederlo.</p>
+  <div class="warn"><p><b>Il gioco non è un modo per guadagnare.</b> Il bookmaker alla lunga ci guadagna sempre: gioca poco, solo soldi che puoi permetterti di perdere, e non inseguire le perdite. Vietato ai minori di 18 anni. Problemi con il gioco? Telefono Verde 800 558822, gratuito e anonimo.</p></div>
+</div></div>
+<!-- AGGIUNGILA AL TELEFONO (26/12/2026, chiesto dall'utente) -->
+<div class="a2h" id="a2h" hidden><img src="icon-192.png" alt=""><div class="tx"><b>AGGIUNGI WINCERE AL TELEFONO</b><span id="a2ht"></span></div><button class="ib" id="a2hi" type="button" hidden>INSTALLA</button><button class="x" id="a2hx" type="button" aria-label="Chiudi">×</button></div>
 <script>
 (() => {
   "use strict";
@@ -485,12 +540,30 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
   const scHit = (l) => { const s = scorer(l); return s.c === "ok" ? true : s.c === "no" ? false : (l.out || l.rinv) ? null : undefined; };
   const outcome = (legs, f) => { const v = legs.filter((l) => !l.rinv && !l.out).map(f); return v.some((x) => x === false) ? false : v.length && v.every((x) => x === true) ? true : null; };
 
+  // PERCHÉ QUESTA (26/12/2026, chiesto dall'utente): una frase sempre visibile sotto la singola e sotto ogni partita della bolletta
+  function whyTxt(l, p) {
+    const out = [], pr = l.fp || p, n = l.nw || {}, m = String(l.m || "").toUpperCase().replace(/\s+/g, " ").trim();
+    if (pr) out.push("Il bookmaker la dà al " + String(pr).replace(".", ",") + "%");
+    const side = /^(1|1X)$/.test(m) ? "h" : /^(2|X2)$/.test(m) ? "a" : null;
+    if (side) {
+      const f = n["f" + side], T = tc(side === "h" ? l.home : l.away), pos = n["t" + side], opp = n["t" + (side === "h" ? "a" : "h")];
+      if (f && f.length) {
+        const V = f.filter((x) => x[0] === "V").length, P = f.filter((x) => x[0] === "P").length, k = f.length;
+        out.push(T + (P === 0 ? " non ha perso nessuna delle ultime " + k : V >= 3 ? " ha vinto " + V + " delle ultime " + k : P === 1 ? " ha perso solo 1 delle ultime " + k : ": " + V + (V === 1 ? " vinta e " : " vinte e ") + P + " perse nelle ultime " + k));
+      }
+      if (pos && opp && opp[0] - pos[0] >= 5) out.push("in classifica " + pos[0] + "° contro " + opp[0] + "°");
+    } else if (n.fh && n.fa && n.fh.length && n.fa.length) {
+      const g = n.fh.concat(n.fa), avg = g.reduce((a, x) => a + (+x[1] || 0) + (+x[2] || 0), 0) / g.length;
+      out.push("nelle ultime partite delle due squadre " + avg.toFixed(1).replace(".", ",") + " gol di media");
+    }
+    return out.length ? '<div class="why"><b>PERCHÉ QUESTA</b>' + esc(out.join(" · ")) + "</div>" : "";
+  }
   function legCard(l) {
     return '<div class="card' + flash(l) + '"><div class="row1"><span>' + esc(l.time) + " · " + flags(l) + esc(l.comp) + "</span>" + legState(l) + "</div>" +
       '<div class="teams"><div class="big mt">' + crest(l.hl, l.home) + "<span>" + esc(l.home) + '</span></div><div class="big mt">' + crest(l.al, l.away) + "<span>" + esc(l.away) + "</span></div></div>" +
       tbar(l, false) + chron(l) +
       '<div class="row3"><div class="what"><span class="pk">' + esc(l.m) + "</span>" + esc(what(l)) + '</div><div class="q">' + n2(l.q) + "</div></div>" +
-      bar(l.fp) + (l.nw && Object.keys(l.nw).length ? more("b:" + l.fid, "SCHEDA DELLA PARTITA") + (OPEN.has("b:" + l.fid) ? matchInfo(l) : "") : "") + "</div>";
+      whyTxt(l) + bar(l.fp) + (l.nw && Object.keys(l.nw).length ? more("b:" + l.fid, "SCHEDA DELLA PARTITA") + (OPEN.has("b:" + l.fid) ? matchInfo(l) : "") : "") + "</div>";
   }
   const none = (s, def) => '<div class="none">' + esc(s ? s.none : def) + "</div>";
 
@@ -512,7 +585,60 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
     return h + '<div class="rec"><div class="nums' + (key === "marc" ? " two" : "") + '"><div>GIOCATE<b>' + g + "</b></div><div>VINTE<b>" + w + " · " + Math.round(100 * w / g) + "%</b></div>" +
       (key === "marc" ? "" : '<div>UTILE CON 10 €<b class="' + (u >= 0 ? "pos" : "neg") + '">' + (u >= 0 ? "+" : "") + n2(u) + "</b></div>") + "</div>" +
       '<div class="dots">' + last.map((x) => '<span class="' + x.c + '" title="' + esc(shortDay(x.d)) + '">' + x.t + "</span>").join("") + "</div>" +
-      '<div class="dl">ultime ' + last.length + " giornate · la più recente a destra</div>" + (key === "marc" ? "" : chart(key)) + "</div>" + weeks(key);
+      '<div class="dl">ultime ' + last.length + " giornate · la più recente a destra</div>" + (key === "marc" ? "" : chart(key)) + "</div>" + calib(key) + weeks(key) + month();
+  }
+  // DICEVAMO / È USCITO (26/12/2026, chiesto dall'utente): probabilità media data al momento della scelta contro quanto è uscito davvero; si vede dal 01/01/2027
+  const CAL_FROM = "2027-01-01";
+  function calib(key) {
+    if (todayIso() < CAL_FROM) return "";
+    let g = 0, w = 0, ps = 0;
+    for (const d of days) {
+      const s = D.days[d][key];
+      if (D.days[d].esempio || !s || !s.legs || s.hit == null || !(s.p > 0)) continue;
+      g++; if (s.hit) w++; ps += +s.p;
+    }
+    if (g < 5) return "";
+    const said = Math.round(ps / g), got = Math.round(100 * w / g), df = got - said;
+    const vd = Math.abs(df) <= 5 ? "In linea con quanto dicevamo." : df > 0 ? "È uscito più di quanto dicevamo." : "È uscito meno di quanto dicevamo.";
+    const L = (c, lab, v) => '<div class="l' + c + '"><span>' + lab + '</span><div class="t"><i style="width:' + Math.max(2, Math.min(100, v)) + '%"></i></div><span>' + v + "%</span></div>";
+    return '<div class="rech">DICEVAMO / È USCITO</div><div class="rec"><div class="cmp"><div>DICEVAMO<b>' + said + "%</b><small>probabilità media</small></div><div>È USCITO<b>" + got + "%</b><small>" + w + " su " + g + "</small></div></div>" +
+      '<div class="cbx">' + L("", "DICEVAMO", said) + L(" u", "È USCITO", got) + "</div>" +
+      '<div class="vd">' + vd + (g < 30 ? ' <span class="dl">Pochi casi: i numeri cambiano ancora molto.</span>' : "") + "</div>" +
+      '<div class="dl">' + (key === "marc" ? "probabilità che segnino i primi 2 marcatori" : "probabilità del bookmaker") + ", vista al momento della scelta · dal " + ddmm(days.find((d) => !D.days[d].esempio) || days[0]) + "</div></div>";
+  }
+  // IL MESE (26/12/2026, chiesto dall'utente): singola, bolletta e marcatori del mese; nei primi 3 giorni del mese quello appena finito
+  const MESI = ["GENNAIO", "FEBBRAIO", "MARZO", "APRILE", "MAGGIO", "GIUGNO", "LUGLIO", "AGOSTO", "SETTEMBRE", "OTTOBRE", "NOVEMBRE", "DICEMBRE"];
+  function moStats(ym) {
+    const o = { ym, sing: { g: 0, w: 0, u: 0 }, bol: { g: 0, w: 0, u: 0 }, marc: { g: 0, w: 0 }, sc: [] };
+    for (const d of days) {
+      if (d.slice(0, 7) !== ym || D.days[d].esempio) continue;
+      for (const k of ["sing", "bol", "marc"]) {
+        const s = D.days[d][k];
+        if (!s || !s.legs || s.hit == null) continue;
+        o[k].g++; if (s.hit) o[k].w++; if (k !== "marc") o[k].u += (s.hit ? (s.qv || s.qt) - 1 : -1) * EUR;
+      }
+      const m = D.days[d].marc;
+      if (m && m.legs) m.legs.concat(m.extra ? [m.extra] : []).forEach((l) => { if (l.hit === true && !o.sc.includes(tc(l.player))) o.sc.push(tc(l.player)); });
+    }
+    o.n = o.sing.g + o.bol.g + o.marc.g;
+    o.lab = MESI[+ym.slice(5, 7) - 1] + " " + ym.slice(0, 4);
+    return o;
+  }
+  function moPick() {
+    if (!D) return null;
+    const t = todayIso(), x = new Date(t + "T12:00:00"); x.setDate(0);
+    const prev = x.toISOString().slice(0, 7), a = moStats(t.slice(0, 7)), b = moStats(prev);
+    if (+t.slice(8, 10) <= 3 && b.n) return b;
+    return a.n ? a : b.n ? b : null;
+  }
+  function month() {
+    const o = moPick();
+    if (!o) return "";
+    const sg = (v) => '<span class="' + (v >= 0 ? "pos" : "neg") + '">' + (v >= 0 ? "+" : "") + n2(v) + "</span>";
+    const row = (t, s, m) => "<div><span><b>" + t + "</b></span><span>" + (s.g ? "<b>" + s.w + "</b> su " + s.g : "—") + "</span><span>" + (m ? "" : s.g ? sg(s.u) : "") + "</span></div>";
+    return '<div class="rech">IL MESE · ' + esc(o.lab) + '</div><div class="rec"><div class="mo">' + row("SINGOLA", o.sing) + row("BOLLETTA", o.bol) + row("MARCATORI", o.marc, true) + "</div>" +
+      (o.sc.length ? '<div class="dl">Hanno segnato: ' + esc(o.sc.join(", ")) + "</div>" : "") + '<div class="dl">vinte su giocate · utile con 10 € a giocata</div></div>' +
+      '<button class="share sw2" id="sharem" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>CONDIVIDI IL MESE</button>';
   }
   // STORICO DELLA SETTIMANA (17/12/2026, chiesto dall'utente): settimane lunedì-domenica, la più recente in alto
   const monday = (d) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
@@ -584,8 +710,8 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
     const b = wkStats(addDays(mon, -7));
     return b.n ? b : null;
   }
-  async function shareWeek() {
-    const btn = $("#sharew"), w = wkPick();
+  async function shareWeek(kind) {
+    const mo = kind === "m", btn = $(mo ? "#sharem" : "#sharew"), w = mo ? moPick() : wkPick();
     if (!w || !btn) return;
     btn.disabled = true;
     try {
@@ -598,8 +724,8 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
       x.font = '800 104px "Barlow Condensed", sans-serif'; x.fillStyle = "#fff"; x.fillText("WINCERE", 64, 150);
       const ww = x.measureText("WINCERE").width; x.fillStyle = "#d9f45a"; x.fillText(".", 64 + ww, 150);
       rr(x, null, S - 64 - 330, 58, 330, 112, 16, "#d9f45a");
-      x.fillStyle = "#0b2017"; x.textAlign = "center"; x.font = '800 40px "Barlow Condensed", sans-serif'; x.fillText("LA SETTIMANA", S - 64 - 165, 104);
-      x.font = '800 44px "Barlow Condensed", sans-serif'; x.fillText(ddmm(w.mon) + " – " + ddmm(w.end), S - 64 - 165, 152);
+      x.fillStyle = "#0b2017"; x.textAlign = "center"; x.font = '800 40px "Barlow Condensed", sans-serif'; x.fillText(mo ? "IL MESE" : "LA SETTIMANA", S - 64 - 165, 104);
+      x.font = '800 44px "Barlow Condensed", sans-serif'; x.fillText(fit(x, mo ? w.lab : ddmm(w.mon) + " – " + ddmm(w.end), 300), S - 64 - 165, 152);
       const sg = (v) => (v >= 0 ? "+" : "−") + n2(Math.abs(v)) + " €";
       let y = 230;
       [["SINGOLA", w.sing], ["BOLLETTA", w.bol], ["MARCATORI", w.marc]].forEach(([t, o]) => {
@@ -622,9 +748,9 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
       let blob = null;
       try { blob = await new Promise((ok) => cv.toBlob(ok, "image/png")); } catch (e) { blob = null; }
       if (!blob) return;
-      const name = "wincere-settimana-" + w.mon + ".png", file = new File([blob], name, { type: "image/png" });
+      const name = mo ? "wincere-mese-" + w.ym + ".png" : "wincere-settimana-" + w.mon + ".png", file = new File([blob], name, { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: "WINCERE · la settimana", text: "La settimana di WINCERE: " + location.origin + location.pathname }); } catch (e) { /* annullato */ }
+        try { await navigator.share({ files: [file], title: mo ? "WINCERE · il mese" : "WINCERE · la settimana", text: (mo ? "Il mese di WINCERE: " : "La settimana di WINCERE: ") + location.origin + location.pathname }); } catch (e) { /* annullato */ }
       } else {
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -790,7 +916,7 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
       '<div class="vs"><span class="tm">' + crest(l.hl, l.home, "lg") + "<span>" + esc(l.home) + '</span></span><span class="sc">' + esc(sc) + '</span><span class="tm r">' + crest(l.al, l.away, "lg") + "<span>" + esc(l.away) + "</span></span></div>" +
       tbar(l, true) + chron(l) +
       '<div class="row3 sep"><div><span class="pk" style="font-size:18px">' + esc(l.m) + '</span><div class="what" style="margin-top:6px">' + esc(what(l)) + '</div></div><div class="q" style="font-size:48px;line-height:1">' + n2(l.q) + "</div></div>" +
-      bar(s.p) + (l.nw && Object.keys(l.nw).length ? more("s:" + l.fid, "SCHEDA DELLA PARTITA") + (OPEN.has("s:" + l.fid) ? matchInfo(l) : "") : "");
+      whyTxt(l, s.p) + bar(s.p) + (l.nw && Object.keys(l.nw).length ? more("s:" + l.fid, "SCHEDA DELLA PARTITA") + (OPEN.has("s:" + l.fid) ? matchInfo(l) : "") : "");
     if (o === true) h += '<div class="out ok"><span>✓ SINGOLA VINTA</span><span>10 € → ' + n2(10 * l.q) + " €</span></div>";
     else if (o === false) h += '<div class="out no"><span>✗ SINGOLA PERSA</span></div>';
     return h + "</div></div>" + SHB(["sing", "CONDIVIDI LA SINGOLA"]);
@@ -905,8 +1031,29 @@ html.night .more[aria-expanded="true"]{border-color:var(--lime)}
     if (r) { RNG = +r.dataset.rng; render(); return; }
     const g = e.target.closest("[data-go]");
     if (g) { cur = g.getAttribute("data-go"); render(); poll(); window.scrollTo({ top: 0 }); return; }
-    if (e.target.closest("#sharew")) shareWeek();
+    if (e.target.closest("#sharew")) shareWeek("w");
+    if (e.target.closest("#sharem")) shareWeek("m");
   });
+  // COME FUNZIONA (26/12/2026): finestra con il pulsante "?"
+  const help = $("#help"), helpOff = () => { help.hidden = true; $("#helpb").focus(); };
+  $("#helpb").onclick = () => { help.hidden = false; $("#helpx").focus(); };
+  $("#helpx").onclick = helpOff;
+  help.addEventListener("click", (e) => { if (e.target === help) helpOff(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !help.hidden) helpOff(); });
+  // AGGIUNGILA AL TELEFONO (26/12/2026): solo sul telefono, solo se non è già installata; la × lo chiude per sempre su questo telefono
+  (() => {
+    const K = "wincere.a2h", ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), andr = /Android/.test(ua);
+    const inst = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    let seen = false; try { seen = localStorage.getItem(K) === "1"; } catch (e) { /* niente */ }
+    if (!(ios || andr) || inst || seen) return;
+    const box = $("#a2h"), ib = $("#a2hi");
+    $("#a2ht").textContent = ios ? "Tocca Condividi (il quadrato con la freccia) e poi «Aggiungi alla schermata Home»." : "Tocca ⋮ in alto a destra e poi «Aggiungi a schermata Home» o «Installa app».";
+    let ev = null;
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ev = e; ib.hidden = false; $("#a2ht").textContent = "Si apre come un'app, senza cercare il link."; });
+    ib.onclick = async () => { if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) { /* niente */ } ev = null; ib.hidden = true; box.hidden = true; };
+    $("#a2hx").onclick = () => { box.hidden = true; try { localStorage.setItem(K, "1"); } catch (e) { /* niente */ } };
+    setTimeout(() => { box.hidden = false; }, 2500);
+  })();
   $("#night").onclick = () => { const on = document.documentElement.classList.toggle("night"); $("#night").setAttribute("aria-pressed", String(on)); };   // non viene ricordato: si apre sempre col tema giorno
 
   fetch("data.json?v=" + Date.now()).then((r) => r.json()).then((j) => {
